@@ -173,7 +173,7 @@ The present version adds a stronger check, reported in Section 6: an independent
 
 ## 5. Formalisation in Lean
 
-The development is three files in the namespace `SnevilySub` (Lean 4.25.0 and Mathlib v4.25.0, a few seconds per file to check once Mathlib is built): `Snevily/SnevilySubsquare.lean` (561 lines) with the definitions and the elementary lemmas, `Snevily/General.lean` (165 lines) with Lemma 3.2 for a general group, and `Snevily/K4.lean` (174 lines) with Proposition 1.4 at k = 4. For finsets A, B of a group `Snevily/SnevilySubsquare.lean` defines
+The development is three files in the namespace `SnevilySub` (Lean 4.25.0 and Mathlib v4.25.0, a few seconds per file to check once Mathlib is built): `Snevily/SnevilySubsquare.lean` (561 lines) with the definitions and the elementary lemmas, `Snevily/General.lean` (165 lines) with Lemma 3.2 for a general group, and `Snevily/K4.lean` (174 lines) with Proposition 1.4 at k = 4. The development, with the paper and the verification records beside it, is published in the repository <https://github.com/jpbald93/snevily-transversals-small-group-tables>, pinned at commit `b4bf0c7`. For finsets A, B of a group `Snevily/SnevilySubsquare.lean` defines
 
 ```lean
 def HasTransversal [Mul G] (A B : Finset G) : Prop :=

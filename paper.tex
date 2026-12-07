@@ -288,7 +288,7 @@ The present version adds a stronger check, reported in Section 6: an independent
 \hypertarget{formalisation-in-lean}{%
 \section{Formalisation in Lean}\label{formalisation-in-lean}}
 
-The development is three files in the namespace \texttt{SnevilySub} (Lean 4.25.0 and Mathlib v4.25.0, a few seconds per file to check once Mathlib is built): \texttt{Snevily/\allowbreak SnevilySubsquare.\allowbreak lean} (561 lines) with the definitions and the elementary lemmas, \texttt{Snevily/\allowbreak General.\allowbreak lean} (165 lines) with Lemma 3.2 for a general group, and \texttt{Snevily/\allowbreak K4.\allowbreak lean} (174 lines) with Proposition 1.4 at k = 4. For finsets A, B of a group \texttt{Snevily/\allowbreak SnevilySubsquare.\allowbreak lean} defines
+The development is three files in the namespace \texttt{SnevilySub} (Lean 4.25.0 and Mathlib v4.25.0, a few seconds per file to check once Mathlib is built): \texttt{Snevily/\allowbreak SnevilySubsquare.\allowbreak lean} (561 lines) with the definitions and the elementary lemmas, \texttt{Snevily/\allowbreak General.\allowbreak lean} (165 lines) with Lemma 3.2 for a general group, and \texttt{Snevily/\allowbreak K4.\allowbreak lean} (174 lines) with Proposition 1.4 at k = 4. The development, with the paper and the verification records beside it, is published in the repository \url{https://github.com/jpbald93/snevily-transversals-small-group-tables}, pinned at commit \texttt{b4bf0c7}. For finsets A, B of a group \texttt{Snevily/\allowbreak SnevilySubsquare.\allowbreak lean} defines
 
 \begin{Verbatim}
 def HasTransversal [Mul G] (A B : Finset G) : Prop :=
