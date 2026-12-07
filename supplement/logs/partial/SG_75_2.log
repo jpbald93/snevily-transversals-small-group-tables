@@ -1,0 +1,20 @@
+# SG_75_2.grp n=75 |Aut|=1200 small k=[3, 4, 5] large k=[73, 72, 71] budgets small=4e+08 large=300000
+n=75 k=3 |Aut|=1200 |Gamma|=90000 A-orbits=7 B-classes=917 pairs=6419
+part 0/2: checked=1286 skipped_by_inversion=2382 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=4 totnodes=3875 mrv=0 hard=0
+part 1/2: checked=641 skipped_by_inversion=2110 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=4 totnodes=1927 mrv=0 hard=0
+n=75 k=4 |Aut|=1200 |Gamma|=90000 A-orbits=40 B-classes=16206 pairs=648240
+part 0/2: checked=103264 skipped_by_inversion=220856 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=10 totnodes=417127 mrv=0 hard=0
+part 1/2: checked=94560 skipped_by_inversion=229560 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=10 totnodes=382411 mrv=0 hard=0
+n=75 k=5 |Aut|=1200 |Gamma|=90000 A-orbits=275 B-classes=230130 pairs=63285750
+part 0/2: checked=12819644 skipped_by_inversion=18938296 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=18 totnodes=64927857 mrv=0 hard=0
+part 1/2: checked=12702986 skipped_by_inversion=18824824 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=17 totnodes=64311072 mrv=0 hard=0
+n=75 k=73 |Aut|=1200 |Gamma|=90000 A-orbits=2 B-classes=37 pairs=74
+part 0/2: checked=37 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=9230 totnodes=111949 mrv=36 hard=0
+part 1/2: checked=12 skipped_by_inversion=25 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=10042 totnodes=30843 mrv=9 hard=0
+n=75 k=72 |Aut|=1200 |Gamma|=90000 A-orbits=7 B-classes=917 pairs=6419
+part 0/2: checked=1285 skipped_by_inversion=2383 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=102427 totnodes=3459785 mrv=1189 hard=0
+part 1/2: checked=465 skipped_by_inversion=2286 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=28778 totnodes=1169073 mrv=406 hard=0
+n=75 k=71 |Aut|=1200 |Gamma|=90000 A-orbits=40 B-classes=16206 pairs=648240
+part 0/2: checked=101472 skipped_by_inversion=222648 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=31714122 totnodes=353151425 mrv=85982 hard=0
+part 1/2: checked=93202 skipped_by_inversion=230918 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=440745037 totnodes=804238877 mrv=79448 hard=0
+DONE

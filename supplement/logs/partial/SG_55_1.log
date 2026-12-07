@@ -1,0 +1,21 @@
+# SG_55_1.grp n=55 |Aut|=110 small k=[3, 4, 5] large k=[53, 52, 51, 50] budget=1e+08
+n=55 k=3 |Aut|=110 |Gamma|=6050 A-orbits=10 B-classes=477 pairs=4770
+part 0/2: checked=1440 skipped_by_inversion=945 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=4 totnodes=4366 mrv=0 hard=0
+part 1/2: checked=1154 skipped_by_inversion=1231 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=4 totnodes=3503 mrv=0 hard=0
+n=55 k=4 |Aut|=110 |Gamma|=6050 A-orbits=71 B-classes=6201 pairs=440271
+part 0/2: checked=108397 skipped_by_inversion=114839 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=10 totnodes=439521 mrv=0 hard=0
+part 1/2: checked=105501 skipped_by_inversion=111534 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=8 totnodes=428627 mrv=0 hard=0
+n=55 k=5 |Aut|=110 |Gamma|=6050 A-orbits=618 B-classes=63259 pairs=39094062
+part 0/2: checked=9594003 skipped_by_inversion=9953028 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=18 totnodes=48713757 mrv=0 hard=0
+part 1/2: checked=9562540 skipped_by_inversion=9984491 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=18 totnodes=48560389 mrv=0 hard=0
+n=55 k=53 |Aut|=110 |Gamma|=6050 A-orbits=3 B-classes=27 pairs=81
+part 0/2: checked=38 skipped_by_inversion=16 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=5773 totnodes=81461 mrv=31 hard=0
+part 1/2: checked=16 skipped_by_inversion=11 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=4052 totnodes=33749 mrv=13 hard=0
+n=55 k=52 |Aut|=110 |Gamma|=6050 A-orbits=10 B-classes=477 pairs=4770
+part 0/2: checked=1423 skipped_by_inversion=962 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=10911 totnodes=2398478 mrv=843 hard=0
+part 1/2: checked=1093 skipped_by_inversion=1292 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=4702 totnodes=1758590 mrv=620 hard=0
+n=55 k=51 |Aut|=110 |Gamma|=6050 A-orbits=71 B-classes=6201 pairs=440271
+part 0/2: checked=106893 skipped_by_inversion=116343 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=528054 totnodes=145619298 mrv=45350 hard=0
+part 1/2: checked=103793 skipped_by_inversion=113242 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=455576 totnodes=140878410 mrv=43716 hard=0
+# SG_55_1.grp n=55 |Aut|=110 small k=[3, 4, 5] large k=[53, 52, 51] budgets small=4e+08 large=300000
+DONE

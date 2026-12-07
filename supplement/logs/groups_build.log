@@ -1,0 +1,6 @@
+G39: n=39 abelian=False gens=[1, 13] |Aut|=156 |Z|=1 autgens=2
+G55: n=55 abelian=False gens=[1, 11] |Aut|=110 |Z|=1 autgens=2
+G57: n=57 abelian=False gens=[1, 19] |Aut|=342 |Z|=1 autgens=2
+G63a: n=63 abelian=False gens=[1, 7] |Aut|=126 |Z|=3 autgens=4
+G63b: n=63 abelian=False gens=[7, 22] |Aut|=252 |Z|=3 autgens=5
+G75: n=75 abelian=False gens=[1, 25] |Aut|=1200 |Z|=1 autgens=6

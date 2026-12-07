@@ -1,0 +1,28 @@
+n=8 k=1 |Aut|=8 |Gamma|=64 A-orbits=1 B-classes=1 pairs=1
+part 0/2: checked=1 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=1 totnodes=1 mrv=0
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+n=8 k=2 |Aut|=8 |Gamma|=64 A-orbits=3 B-classes=6 pairs=18
+FAIL A={0,1} B={0,1}
+FAIL A={0,3} B={0,3}
+part 0/2: checked=7 skipped_by_inversion=5 fails=2 (E1 by Hall-Paige without search: 0) maxnodes=3 totnodes=16 mrv=0
+part 1/2: checked=2 skipped_by_inversion=4 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=3 totnodes=5 mrv=0
+n=8 k=3 |Aut|=8 |Gamma|=64 A-orbits=3 B-classes=7 pairs=21
+part 0/2: checked=8 skipped_by_inversion=6 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=6 totnodes=30 mrv=0
+part 1/2: checked=3 skipped_by_inversion=4 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=5 totnodes=12 mrv=0
+n=8 k=4 |Aut|=8 |Gamma|=64 A-orbits=5 B-classes=13 pairs=65
+FAIL A={1,2,5,6} B={1,2,5,6}
+part 0/2: checked=21 skipped_by_inversion=18 fails=1 (E1 by Hall-Paige without search: 0) maxnodes=21 totnodes=114 mrv=0
+part 1/2: checked=14 skipped_by_inversion=12 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=6 totnodes=58 mrv=0
+n=8 k=5 |Aut|=8 |Gamma|=64 A-orbits=3 B-classes=7 pairs=21
+part 0/2: checked=8 skipped_by_inversion=6 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=17 totnodes=63 mrv=0
+part 1/2: checked=3 skipped_by_inversion=4 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=12 totnodes=25 mrv=0
+n=8 k=6 |Aut|=8 |Gamma|=64 A-orbits=3 B-classes=6 pairs=18
+part 0/2: checked=7 skipped_by_inversion=5 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=67 totnodes=130 mrv=0
+part 1/2: checked=2 skipped_by_inversion=4 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=13 totnodes=26 mrv=0
+n=8 k=7 |Aut|=8 |Gamma|=64 A-orbits=1 B-classes=1 pairs=1
+part 0/2: checked=1 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=8 totnodes=8 mrv=0
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+n=8 k=8 |Aut|=8 |Gamma|=64 A-orbits=1 B-classes=1 pairs=1
+part 0/2: checked=1 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=10 totnodes=10 mrv=0
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+DONE

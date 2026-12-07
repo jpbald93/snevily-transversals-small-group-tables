@@ -1,0 +1,19 @@
+n=8 k=1 |Aut|=4 |Gamma|=32 A-orbits=1 B-classes=1 pairs=1
+part 0/1: checked=1 skipped_by_inversion=0 fails=0 maxnodes=1 totnodes=1
+n=8 k=2 |Aut|=4 |Gamma|=32 A-orbits=3 B-classes=4 pairs=12
+FAIL A={0,4} B={0,4}
+part 0/1: checked=7 skipped_by_inversion=5 fails=1 maxnodes=3 totnodes=15
+n=8 k=3 |Aut|=4 |Gamma|=32 A-orbits=4 B-classes=7 pairs=28
+part 0/1: checked=16 skipped_by_inversion=12 fails=0 maxnodes=6 totnodes=56
+n=8 k=4 |Aut|=4 |Gamma|=32 A-orbits=6 B-classes=10 pairs=60
+FAIL A={0,2,4,6} B={0,2,4,6}
+part 0/1: checked=28 skipped_by_inversion=32 fails=1 maxnodes=21 totnodes=158
+n=8 k=5 |Aut|=4 |Gamma|=32 A-orbits=4 B-classes=7 pairs=28
+part 0/1: checked=16 skipped_by_inversion=12 fails=0 maxnodes=14 totnodes=129
+n=8 k=6 |Aut|=4 |Gamma|=32 A-orbits=3 B-classes=4 pairs=12
+part 0/1: checked=7 skipped_by_inversion=5 fails=0 maxnodes=25 totnodes=78
+n=8 k=7 |Aut|=4 |Gamma|=32 A-orbits=1 B-classes=1 pairs=1
+part 0/1: checked=1 skipped_by_inversion=0 fails=0 maxnodes=42 totnodes=42
+n=8 k=8 |Aut|=4 |Gamma|=32 A-orbits=1 B-classes=1 pairs=1
+FAIL A={0,1,2,3,4,5,6,7} B={0,1,2,3,4,5,6,7}
+part 0/1: checked=1 skipped_by_inversion=0 fails=1 maxnodes=3705 totnodes=3705

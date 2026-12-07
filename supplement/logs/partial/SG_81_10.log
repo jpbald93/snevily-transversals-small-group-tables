@@ -1,0 +1,18 @@
+# SG_81_10.grp n=81 |Aut|=486 small k=[3, 4, 5] large k=[79, 78] budgets small=4e+08 large=300000
+n=81 k=3 |Aut|=486 |Gamma|=39366 A-orbits=21 B-classes=1056 pairs=22176
+part 0/2: checked=2551 skipped_by_inversion=9065 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=4 totnodes=7667 mrv=0 hard=0
+part 1/2: checked=1804 skipped_by_inversion=8756 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=6 totnodes=5444 mrv=0 hard=0
+n=81 k=4 |Aut|=486 |Gamma|=39366 A-orbits=113 B-classes=20540 pairs=2321020
+part 0/2: checked=337734 skipped_by_inversion=833046 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=10 totnodes=1363461 mrv=0 hard=0
+part 1/2: checked=326243 skipped_by_inversion=823997 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=10 totnodes=1315955 mrv=0 hard=0
+n=81 k=5 |Aut|=486 |Gamma|=39366 A-orbits=911 B-classes=316316 pairs=288163876
+part 0/2: checked=62800381 skipped_by_inversion=81439715 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=18 totnodes=317181178 mrv=0 hard=0
+part 1/2: checked=62642652 skipped_by_inversion=81281128 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=17 totnodes=316454326 mrv=0 hard=0
+n=81 k=79 |Aut|=486 |Gamma|=39366 A-orbits=4 B-classes=40 pairs=160
+part 0/2: checked=44 skipped_by_inversion=36 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=19428 totnodes=139944 mrv=35 hard=0
+part 1/2: checked=14 skipped_by_inversion=66 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=373697 totnodes=401658 mrv=10 hard=0
+n=81 k=78 |Aut|=486 |Gamma|=39366 A-orbits=21 B-classes=1056 pairs=22176
+part 0/2: checked=2158 skipped_by_inversion=9458 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=237703 totnodes=6938920 mrv=1991 hard=0
+HARD A={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,79} B={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,72,73,74,75,76,77,78,79}
+part 1/2: checked=1377 skipped_by_inversion=9183 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=616464 totnodes=4565931 mrv=1212 hard=1
+DONE

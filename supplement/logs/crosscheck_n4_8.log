@@ -1,0 +1,69 @@
+Z4 k=1: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z4 k=2: failing pairs=4 orbits(python)=1 orbits(C)=1 OK
+Z4 k=3: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z4 k=4: failing pairs=1 orbits(python)=1 orbits(C)=1 OK
+Z4 ALL OK
+Z2xZ2 k=1: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2xZ2 k=2: failing pairs=12 orbits(python)=1 orbits(C)=1 OK
+Z2xZ2 k=3: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2xZ2 k=4: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2xZ2 ALL OK
+S3 k=1: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+S3 k=2: failing pairs=27 orbits(python)=1 orbits(C)=1 OK
+S3 k=3: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+S3 k=4: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+S3 k=5: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+S3 k=6: failing pairs=1 orbits(python)=1 orbits(C)=1 OK
+S3 ALL OK
+Z6 k=1: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z6 k=2: failing pairs=9 orbits(python)=1 orbits(C)=1 OK
+Z6 k=3: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z6 k=4: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z6 k=5: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z6 k=6: failing pairs=1 orbits(python)=1 orbits(C)=1 OK
+Z6 ALL OK
+Z8 k=1: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z8 k=2: failing pairs=16 orbits(python)=1 orbits(C)=1 OK
+Z8 k=3: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z8 k=4: failing pairs=4 orbits(python)=1 orbits(C)=1 OK
+Z8 k=5: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z8 k=6: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z8 k=7: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z8 k=8: failing pairs=1 orbits(python)=1 orbits(C)=1 OK
+Z8 ALL OK
+D8 k=1: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+D8 k=2: failing pairs=80 orbits(python)=2 orbits(C)=2 OK
+D8 k=3: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+D8 k=4: failing pairs=4 orbits(python)=1 orbits(C)=1 OK
+D8 k=5: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+D8 k=6: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+D8 k=7: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+D8 k=8: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+D8 ALL OK
+Q8 k=1: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Q8 k=2: failing pairs=16 orbits(python)=1 orbits(C)=1 OK
+Q8 k=3: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Q8 k=4: failing pairs=12 orbits(python)=1 orbits(C)=1 OK
+Q8 k=5: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Q8 k=6: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Q8 k=7: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Q8 k=8: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Q8 ALL OK
+Z2xZ4 k=1: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2xZ4 k=2: failing pairs=48 orbits(python)=2 orbits(C)=2 OK
+Z2xZ4 k=3: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2xZ4 k=4: failing pairs=8 orbits(python)=1 orbits(C)=1 OK
+Z2xZ4 k=5: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2xZ4 k=6: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2xZ4 k=7: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2xZ4 k=8: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2xZ4 ALL OK
+Z2^3 k=1: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2^3 k=2: failing pairs=112 orbits(python)=1 orbits(C)=1 OK
+Z2^3 k=3: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2^3 k=4: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2^3 k=5: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2^3 k=6: failing pairs=112 orbits(python)=1 orbits(C)=1 OK
+Z2^3 k=7: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2^3 k=8: failing pairs=0 orbits(python)=0 orbits(C)=0 OK
+Z2^3 ALL OK

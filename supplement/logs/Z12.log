@@ -1,0 +1,28 @@
+n=12 k=1 |Aut|=4 |Gamma|=48 A-orbits=1 B-classes=1 pairs=1
+part 0/1: checked=1 skipped_by_inversion=0 fails=0 maxnodes=1 totnodes=1
+n=12 k=2 |Aut|=4 |Gamma|=48 A-orbits=5 B-classes=6 pairs=30
+FAIL A={0,6} B={0,6}
+part 0/1: checked=16 skipped_by_inversion=14 fails=1 maxnodes=3 totnodes=33
+n=12 k=3 |Aut|=4 |Gamma|=48 A-orbits=9 B-classes=19 pairs=171
+part 0/1: checked=79 skipped_by_inversion=92 fails=0 maxnodes=6 totnodes=254
+n=12 k=4 |Aut|=4 |Gamma|=48 A-orbits=21 B-classes=43 pairs=903
+FAIL A={0,3,6,9} B={0,3,6,9}
+part 0/1: checked=394 skipped_by_inversion=509 fails=1 maxnodes=21 totnodes=1776
+n=12 k=5 |Aut|=4 |Gamma|=48 A-orbits=25 B-classes=66 pairs=1650
+part 0/1: checked=735 skipped_by_inversion=915 fails=0 maxnodes=14 totnodes=4459
+n=12 k=6 |Aut|=4 |Gamma|=48 A-orbits=34 B-classes=80 pairs=2720
+FAIL A={0,2,4,6,8,10} B={0,2,4,6,8,10}
+part 0/1: checked=1200 skipped_by_inversion=1520 fails=1 maxnodes=223 totnodes=9682
+n=12 k=7 |Aut|=4 |Gamma|=48 A-orbits=25 B-classes=66 pairs=1650
+part 0/1: checked=736 skipped_by_inversion=914 fails=0 maxnodes=36 totnodes=7995
+n=12 k=8 |Aut|=4 |Gamma|=48 A-orbits=21 B-classes=43 pairs=903
+part 0/1: checked=376 skipped_by_inversion=527 fails=0 maxnodes=75 totnodes=5513
+n=12 k=9 |Aut|=4 |Gamma|=48 A-orbits=9 B-classes=19 pairs=171
+part 0/1: checked=77 skipped_by_inversion=94 fails=0 maxnodes=78 totnodes=1759
+n=12 k=10 |Aut|=4 |Gamma|=48 A-orbits=5 B-classes=6 pairs=30
+part 0/1: checked=16 skipped_by_inversion=14 fails=0 maxnodes=147 totnodes=730
+n=12 k=11 |Aut|=4 |Gamma|=48 A-orbits=1 B-classes=1 pairs=1
+part 0/1: checked=1 skipped_by_inversion=0 fails=0 maxnodes=823 totnodes=823
+n=12 k=12 |Aut|=4 |Gamma|=48 A-orbits=1 B-classes=1 pairs=1
+FAIL A={0,1,2,3,4,5,6,7,8,9,10,11} B={0,1,2,3,4,5,6,7,8,9,10,11}
+part 0/1: checked=1 skipped_by_inversion=0 fails=1 maxnodes=3131461 totnodes=3131461

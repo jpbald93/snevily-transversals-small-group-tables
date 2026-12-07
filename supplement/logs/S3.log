@@ -1,0 +1,14 @@
+n=6 k=1 |Aut|=6 |Gamma|=36 A-orbits=1 B-classes=1 pairs=1
+part 0/1: checked=1 skipped_by_inversion=0 fails=0 maxnodes=1 totnodes=1
+n=6 k=2 |Aut|=6 |Gamma|=36 A-orbits=2 B-classes=4 pairs=8
+FAIL A={0,3} B={0,3}
+part 0/1: checked=7 skipped_by_inversion=1 fails=1 maxnodes=3 totnodes=15
+n=6 k=3 |Aut|=6 |Gamma|=36 A-orbits=2 B-classes=4 pairs=8
+part 0/1: checked=7 skipped_by_inversion=1 fails=0 maxnodes=6 totnodes=27
+n=6 k=4 |Aut|=6 |Gamma|=36 A-orbits=2 B-classes=4 pairs=8
+part 0/1: checked=7 skipped_by_inversion=1 fails=0 maxnodes=7 totnodes=36
+n=6 k=5 |Aut|=6 |Gamma|=36 A-orbits=1 B-classes=1 pairs=1
+part 0/1: checked=1 skipped_by_inversion=0 fails=0 maxnodes=8 totnodes=8
+n=6 k=6 |Aut|=6 |Gamma|=36 A-orbits=1 B-classes=1 pairs=1
+FAIL A={0,1,2,3,4,5} B={0,1,2,3,4,5}
+part 0/1: checked=1 skipped_by_inversion=0 fails=1 maxnodes=199 totnodes=199

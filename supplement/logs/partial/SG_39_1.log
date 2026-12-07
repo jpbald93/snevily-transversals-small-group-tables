@@ -1,0 +1,29 @@
+# SG_39_1.grp n=39 |Aut|=156 small k=[3, 4, 5, 6] large k=[37, 36, 35, 34, 33] budget=1e+08
+n=39 k=3 |Aut|=156 |Gamma|=6084 A-orbits=7 B-classes=243 pairs=1701
+part 0/2: checked=421 skipped_by_inversion=551 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=4 totnodes=1274 mrv=0 hard=0
+part 1/2: checked=255 skipped_by_inversion=474 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=4 totnodes=772 mrv=0 hard=0
+n=39 k=4 |Aut|=156 |Gamma|=6084 A-orbits=26 B-classes=2109 pairs=54834
+part 0/2: checked=10713 skipped_by_inversion=16704 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=8 totnodes=43446 mrv=0 hard=0
+part 1/2: checked=9620 skipped_by_inversion=17797 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=10 totnodes=39102 mrv=0 hard=0
+n=39 k=5 |Aut|=156 |Gamma|=6084 A-orbits=119 B-classes=14763 pairs=1756797
+part 0/2: checked=400146 skipped_by_inversion=485634 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=15 totnodes=2044326 mrv=0 hard=0
+part 1/2: checked=392659 skipped_by_inversion=478358 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=17 totnodes=2007678 mrv=0 hard=0
+n=39 k=6 |Aut|=156 |Gamma|=6084 A-orbits=594 B-classes=83709 pairs=49723146
+part 0/2: checked=12075783 skipped_by_inversion=12785790 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=29 totnodes=74570435 mrv=0 hard=0
+part 1/2: checked=12034190 skipped_by_inversion=12827383 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=29 totnodes=74303924 mrv=0 hard=0
+n=39 k=37 |Aut|=156 |Gamma|=6084 A-orbits=2 B-classes=19 pairs=38
+part 0/2: checked=19 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=2931 totnodes=16286 mrv=5 hard=0
+part 1/2: checked=6 skipped_by_inversion=13 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=2062 totnodes=4041 mrv=1 hard=0
+n=39 k=36 |Aut|=156 |Gamma|=6084 A-orbits=7 B-classes=243 pairs=1701
+part 0/2: checked=421 skipped_by_inversion=551 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=2334 totnodes=284682 mrv=57 hard=0
+part 1/2: checked=255 skipped_by_inversion=474 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=2327 totnodes=241686 mrv=59 hard=0
+n=39 k=35 |Aut|=156 |Gamma|=6084 A-orbits=26 B-classes=2109 pairs=54834
+part 0/2: checked=11473 skipped_by_inversion=15944 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=2621 totnodes=5622334 mrv=870 hard=0
+part 1/2: checked=10561 skipped_by_inversion=16856 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=3816 totnodes=5489118 mrv=754 hard=0
+n=39 k=34 |Aut|=156 |Gamma|=6084 A-orbits=119 B-classes=14763 pairs=1756797
+part 0/2: checked=399562 skipped_by_inversion=486218 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=11106 totnodes=140960004 mrv=13580 hard=0
+part 1/2: checked=392166 skipped_by_inversion=478851 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=5137 totnodes=138181954 mrv=13377 hard=0
+n=39 k=33 |Aut|=156 |Gamma|=6084 A-orbits=594 B-classes=83709 pairs=49723146
+part 0/2: checked=11913952 skipped_by_inversion=12947621 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=32909 totnodes=2925966854 mrv=185773 hard=0
+part 1/2: checked=11871627 skipped_by_inversion=12989946 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=75352 totnodes=2964598964 mrv=191571 hard=0
+DONE

@@ -1,0 +1,52 @@
+n=16 k=1 |Aut|=20160 |Gamma|=322560 A-orbits=1 B-classes=1 pairs=1
+part 0/2: checked=1 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=1 totnodes=1 mrv=0
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+n=16 k=2 |Aut|=20160 |Gamma|=322560 A-orbits=1 B-classes=15 pairs=15
+FAIL A={0,1} B={0,1}
+part 0/2: checked=15 skipped_by_inversion=0 fails=1 (E1 by Hall-Paige without search: 0) maxnodes=3 totnodes=31 mrv=0
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+n=16 k=3 |Aut|=20160 |Gamma|=322560 A-orbits=1 B-classes=35 pairs=35
+part 0/2: checked=35 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=6 totnodes=114 mrv=0
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+n=16 k=4 |Aut|=20160 |Gamma|=322560 A-orbits=2 B-classes=140 pairs=280
+part 0/2: checked=140 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=10 totnodes=619 mrv=0
+part 1/2: checked=35 skipped_by_inversion=105 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=4 totnodes=140 mrv=0
+n=16 k=5 |Aut|=20160 |Gamma|=322560 A-orbits=2 B-classes=273 pairs=546
+part 0/2: checked=273 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=21 totnodes=1582 mrv=0
+part 1/2: checked=105 skipped_by_inversion=168 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=21 totnodes=605 mrv=0
+n=16 k=6 |Aut|=20160 |Gamma|=322560 A-orbits=3 B-classes=553 pairs=1659
+part 0/2: checked=581 skipped_by_inversion=525 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=24 totnodes=4135 mrv=0
+FAIL A={0,1,2,3,5,6} B={0,1,2,3,5,6}
+part 1/2: checked=133 skipped_by_inversion=420 fails=1 (E1 by Hall-Paige without search: 0) maxnodes=363 totnodes=1274 mrv=0
+n=16 k=7 |Aut|=20160 |Gamma|=322560 A-orbits=3 B-classes=715 pairs=2145
+part 0/2: checked=995 skipped_by_inversion=435 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=70 totnodes=9185 mrv=0
+part 1/2: checked=295 skipped_by_inversion=420 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=198 totnodes=2973 mrv=0
+n=16 k=8 |Aut|=20160 |Gamma|=322560 A-orbits=4 B-classes=870 pairs=3480
+part 0/2: checked=1515 skipped_by_inversion=225 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=91 totnodes=17130 mrv=0
+part 1/2: checked=780 skipped_by_inversion=960 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=56 totnodes=8751 mrv=0
+n=16 k=9 |Aut|=20160 |Gamma|=322560 A-orbits=3 B-classes=715 pairs=2145
+part 0/2: checked=730 skipped_by_inversion=700 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=78 totnodes=10365 mrv=0
+part 1/2: checked=295 skipped_by_inversion=420 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=253 totnodes=6627 mrv=0
+n=16 k=10 |Aut|=20160 |Gamma|=322560 A-orbits=3 B-classes=553 pairs=1659
+part 0/2: checked=658 skipped_by_inversion=448 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=547 totnodes=14453 mrv=0
+part 1/2: checked=133 skipped_by_inversion=420 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=588 totnodes=4404 mrv=0
+n=16 k=11 |Aut|=20160 |Gamma|=322560 A-orbits=2 B-classes=273 pairs=546
+part 0/2: checked=273 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=492 totnodes=13227 mrv=0
+part 1/2: checked=105 skipped_by_inversion=168 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=120 totnodes=2075 mrv=0
+n=16 k=12 |Aut|=20160 |Gamma|=322560 A-orbits=2 B-classes=140 pairs=280
+part 0/2: checked=140 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=130 totnodes=5251 mrv=0
+part 1/2: checked=35 skipped_by_inversion=105 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=257 totnodes=1166 mrv=0
+n=16 k=13 |Aut|=20160 |Gamma|=322560 A-orbits=1 B-classes=35 pairs=35
+part 0/2: checked=35 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=289 totnodes=2142 mrv=0
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+n=16 k=14 |Aut|=20160 |Gamma|=322560 A-orbits=1 B-classes=15 pairs=15
+FAIL A={0,1,2,3,4,5,6,7,8,9,10,11,12,13} B={0,1,2,3,4,5,6,7,8,9,10,11,12,13}
+part 0/2: checked=15 skipped_by_inversion=0 fails=1 (E1 by Hall-Paige without search: 0) maxnodes=125706301 totnodes=125709422 mrv=1
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+n=16 k=15 |Aut|=20160 |Gamma|=322560 A-orbits=1 B-classes=1 pairs=1
+part 0/2: checked=1 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=34719170 totnodes=34719170 mrv=1
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+n=16 k=16 |Aut|=20160 |Gamma|=322560 A-orbits=1 B-classes=1 pairs=1
+part 0/2: checked=1 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=47 totnodes=47 mrv=0
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+DONE

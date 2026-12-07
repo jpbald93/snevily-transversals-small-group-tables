@@ -1,0 +1,19 @@
+n=8 k=1 |Aut|=8 |Gamma|=64 A-orbits=1 B-classes=1 pairs=1
+part 0/1: checked=1 skipped_by_inversion=0 fails=0 maxnodes=1 totnodes=1
+n=8 k=2 |Aut|=8 |Gamma|=64 A-orbits=3 B-classes=5 pairs=15
+FAIL A={0,2} B={0,2}
+FAIL A={0,4} B={0,4}
+part 0/1: checked=10 skipped_by_inversion=5 fails=2 maxnodes=3 totnodes=22
+n=8 k=3 |Aut|=8 |Gamma|=64 A-orbits=3 B-classes=7 pairs=21
+part 0/1: checked=13 skipped_by_inversion=8 fails=0 maxnodes=6 totnodes=49
+n=8 k=4 |Aut|=8 |Gamma|=64 A-orbits=6 B-classes=12 pairs=72
+FAIL A={0,1,2,3} B={0,1,2,3}
+part 0/1: checked=35 skipped_by_inversion=37 fails=1 maxnodes=21 totnodes=185
+n=8 k=5 |Aut|=8 |Gamma|=64 A-orbits=3 B-classes=7 pairs=21
+part 0/1: checked=13 skipped_by_inversion=8 fails=0 maxnodes=11 totnodes=94
+n=8 k=6 |Aut|=8 |Gamma|=64 A-orbits=3 B-classes=5 pairs=15
+part 0/1: checked=10 skipped_by_inversion=5 fails=0 maxnodes=19 totnodes=119
+n=8 k=7 |Aut|=8 |Gamma|=64 A-orbits=1 B-classes=1 pairs=1
+part 0/1: checked=1 skipped_by_inversion=0 fails=0 maxnodes=61 totnodes=61
+n=8 k=8 |Aut|=8 |Gamma|=64 A-orbits=1 B-classes=1 pairs=1
+part 0/1: checked=1 skipped_by_inversion=0 fails=0 maxnodes=28 totnodes=28

@@ -1,0 +1,22 @@
+n=10 k=1 |Aut|=20 |Gamma|=200 A-orbits=1 B-classes=1 pairs=1
+part 0/1: checked=1 skipped_by_inversion=0 fails=0 maxnodes=1 totnodes=1
+n=10 k=2 |Aut|=20 |Gamma|=200 A-orbits=2 B-classes=7 pairs=14
+FAIL A={0,5} B={0,5}
+part 0/1: checked=12 skipped_by_inversion=2 fails=1 maxnodes=3 totnodes=25
+n=10 k=3 |Aut|=20 |Gamma|=200 A-orbits=2 B-classes=12 pairs=24
+part 0/1: checked=22 skipped_by_inversion=2 fails=0 maxnodes=6 totnodes=81
+n=10 k=4 |Aut|=20 |Gamma|=200 A-orbits=4 B-classes=26 pairs=104
+part 0/1: checked=71 skipped_by_inversion=33 fails=0 maxnodes=7 totnodes=328
+n=10 k=5 |Aut|=20 |Gamma|=200 A-orbits=4 B-classes=26 pairs=104
+part 0/1: checked=81 skipped_by_inversion=23 fails=0 maxnodes=11 totnodes=489
+n=10 k=6 |Aut|=20 |Gamma|=200 A-orbits=4 B-classes=26 pairs=104
+part 0/1: checked=71 skipped_by_inversion=33 fails=0 maxnodes=25 totnodes=653
+n=10 k=7 |Aut|=20 |Gamma|=200 A-orbits=2 B-classes=12 pairs=24
+part 0/1: checked=22 skipped_by_inversion=2 fails=0 maxnodes=33 totnodes=302
+n=10 k=8 |Aut|=20 |Gamma|=200 A-orbits=2 B-classes=7 pairs=14
+part 0/1: checked=12 skipped_by_inversion=2 fails=0 maxnodes=67 totnodes=410
+n=10 k=9 |Aut|=20 |Gamma|=200 A-orbits=1 B-classes=1 pairs=1
+part 0/1: checked=1 skipped_by_inversion=0 fails=0 maxnodes=29 totnodes=29
+n=10 k=10 |Aut|=20 |Gamma|=200 A-orbits=1 B-classes=1 pairs=1
+FAIL A={0,1,2,3,4,5,6,7,8,9} B={0,1,2,3,4,5,6,7,8,9}
+part 0/1: checked=1 skipped_by_inversion=0 fails=1 maxnodes=92451 totnodes=92451

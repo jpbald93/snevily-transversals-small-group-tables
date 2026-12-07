@@ -1,0 +1,21 @@
+n=6 k=1 |Aut|=2 |Gamma|=12 A-orbits=1 B-classes=1 pairs=1
+part 0/2: checked=1 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=1 totnodes=1 mrv=0
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+n=6 k=2 |Aut|=2 |Gamma|=12 A-orbits=3 B-classes=3 pairs=9
+FAIL A={0,1} B={0,1}
+part 0/2: checked=4 skipped_by_inversion=2 fails=1 (E1 by Hall-Paige without search: 0) maxnodes=3 totnodes=9 mrv=0
+part 1/2: checked=2 skipped_by_inversion=1 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=2 totnodes=4 mrv=0
+n=6 k=3 |Aut|=2 |Gamma|=12 A-orbits=3 B-classes=4 pairs=12
+part 0/2: checked=5 skipped_by_inversion=3 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=5 totnodes=18 mrv=0
+part 1/2: checked=2 skipped_by_inversion=2 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=3 totnodes=6 mrv=0
+n=6 k=4 |Aut|=2 |Gamma|=12 A-orbits=3 B-classes=3 pairs=9
+part 0/2: checked=4 skipped_by_inversion=2 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=6 totnodes=18 mrv=0
+part 1/2: checked=2 skipped_by_inversion=1 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=10 totnodes=16 mrv=0
+n=6 k=5 |Aut|=2 |Gamma|=12 A-orbits=1 B-classes=1 pairs=1
+part 0/2: checked=1 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=12 totnodes=12 mrv=0
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+n=6 k=6 |Aut|=2 |Gamma|=12 A-orbits=1 B-classes=1 pairs=1
+FAIL A={0,1,2,3,4,5} B={0,1,2,3,4,5}
+part 0/2: checked=1 skipped_by_inversion=0 fails=1 (E1 by Hall-Paige without search: 0) maxnodes=235 totnodes=235 mrv=0
+part 1/2: checked=0 skipped_by_inversion=0 fails=0 (E1 by Hall-Paige without search: 0) maxnodes=0 totnodes=0 mrv=0
+DONE

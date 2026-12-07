@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Transversals in subsquares of small group tables: Snevily's problem for non-abelian groups of odd order"
+abstract: >-
+  Every k x k subsquare of the multiplication table of every group of odd order below 39 has a transversal,
+  by exhaustive search reduced by the symmetries of the problem; a partial verification is given for the 17
+  non-abelian groups of odd order between 39 and 99, the cases k <= 4 and k >= n - 1 are proved for every
+  group of odd order, and the small groups of even order are checked against the Muyesser-Pokrovskiy
+  characterisation. The symmetry lemma, the quadrangle criterion, the cases k <= 3 and k >= n - 1, and the
+  non-existence of transversals for the Akbari-Alipour family are formalised in Lean 4.
+authors:
+  - family-names: Bald
+    given-names: Josh
+    email: jpbald93@gmail.com
+    orcid: "https://orcid.org/0009-0002-1317-6489"
+date-released: 2026-12-07
+license: CC-BY-4.0
+type: article

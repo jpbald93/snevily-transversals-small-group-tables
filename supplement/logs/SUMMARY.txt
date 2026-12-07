@@ -1,0 +1,94 @@
+G21: complete=True k=1..21 A-orbits=2703 pairs=32207425 checked=16612725 skipped=15594700 fails=0 maxnodes=12654
+G27a: complete=True k=1..27 A-orbits=13121 pairs=6871368239 checked=3460411779 skipped=3410956460 fails=0 maxnodes=1440693
+G27b: complete=True k=1..27 A-orbits=95111 pairs=50762171879 checked=25337569006 skipped=25424602873 fails=0 maxnodes=5977
+SG_39_1: n=39 |Aut|=156 verified k<= 6 and k >= 33 (plus k<=4, k>=n-1 by Prop. 1.4) checked=49523829 fails=0 parts_ok=True done=True
+SG_55_1: n=55 |Aut|=110 verified k<= 5 and k >= 51 (plus k<=4, k>=n-1 by Prop. 1.4) checked=19586291 fails=0 parts_ok=True done=True
+SG_57_1: n=57 |Aut|=342 verified k<= 5 and k >= 53 (plus k<=4, k>=n-1 by Prop. 1.4) checked=8876552 fails=0 parts_ok=True done=True
+SG_63_1: n=63 |Aut|=126 verified k<= 5 and k >= 60 (plus k<=4, k>=n-1 by Prop. 1.4) checked=54232144 fails=0 parts_ok=True done=True
+SG_63_3: n=63 |Aut|=252 verified k<= 5 and k >= 59 (plus k<=4, k>=n-1 by Prop. 1.4) checked=31585320 fails=0 parts_ok=True done=True
+SG_75_2: n=75 |Aut|=1200 verified k<= 5 and k >= 71 (plus k<=4, k>=n-1 by Prop. 1.4) checked=25918854 fails=0 parts_ok=True done=True
+SG_81_3: n=81 |Aut|=972 verified k<= 5 and k >= 77 (plus k<=4, k>=n-1 by Prop. 1.4) checked=77153569 fails=0 parts_ok=True done=True
+SG_81_4: n=81 |Aut|=486 verified k<= 5 and k >= 78 (plus k<=4, k>=n-1 by Prop. 1.4) checked=135737554 fails=0 parts_ok=True done=True
+SG_81_6: n=81 |Aut|=162 verified k<= 5 and k >= 78 (plus k<=4, k>=n-1 by Prop. 1.4) checked=360013400 fails=0 parts_ok=True done=True
+SG_81_7: n=81 |Aut|=324 verified k<= 5 and k >= 78 (plus k<=4, k>=n-1 by Prop. 1.4) checked=189848234 fails=0 parts_ok=True done=True
+SG_81_8: n=81 |Aut|=324 verified k<= 5 and k >= 78 (plus k<=4, k>=n-1 by Prop. 1.4) checked=189739756 fails=0 parts_ok=True done=True
+SG_81_9: n=81 |Aut|=972 verified k<= 5 and k >= 77 (plus k<=4, k>=n-1 by Prop. 1.4) checked=68030635 fails=0 parts_ok=True done=True
+SG_81_10: n=81 |Aut|=486 verified k<= 5 and k >= 78 (plus k<=4, k>=n-1 by Prop. 1.4) checked=126114958 fails=0 parts_ok=True done=True
+SG_81_12: n=81 |Aut|=23328 verified k<= 6 and k >= 77 (plus k<=4, k>=n-1 by Prop. 1.4) checked=657669844 fails=0 parts_ok=True done=True
+SG_81_13: n=81 |Aut|=2916 verified k<= 5 and k >= 77 (plus k<=4, k>=n-1 by Prop. 1.4) checked=42326012 fails=0 parts_ok=True done=True
+SG_81_14: n=81 |Aut|=1296 verified k<= 5 and k >= 77 (plus k<=4, k>=n-1 by Prop. 1.4) checked=63867643 fails=0 parts_ok=True done=True
+SG_93_1: n=93 |Aut|=930 verified k<= 5 and k >= 90 (plus k<=4, k>=n-1 by Prop. 1.4) checked=181452329 fails=0 parts_ok=True done=True
+SG_2_1: done=True fails=1 k2:1
+SG_3_1: done=True fails=0 
+SG_4_1: done=True fails=2 k2:1 k4:1
+SG_4_2: done=True fails=1 k2:1
+SG_5_1: done=True fails=0 
+SG_6_1: done=True fails=2 k2:1 k6:1
+SG_6_2: done=True fails=2 k2:1 k6:1
+SG_7_1: done=True fails=0 
+SG_8_1: done=True fails=3 k2:1 k4:1 k8:1
+SG_8_2: done=True fails=3 k2:2 k4:1
+SG_8_3: done=True fails=3 k2:2 k4:1
+SG_8_4: done=True fails=2 k2:1 k4:1
+SG_8_5: done=True fails=2 k2:1 k6:1
+SG_9_1: done=True fails=0 
+SG_9_2: done=True fails=0 
+SG_10_1: done=True fails=2 k2:1 k10:1
+SG_10_2: done=True fails=2 k2:1 k10:1
+SG_11_1: done=True fails=0 
+SG_12_1: done=True fails=4 k2:1 k4:1 k6:1 k12:1
+SG_12_2: done=True fails=4 k2:1 k4:1 k6:1 k12:1
+SG_12_3: done=True fails=1 k2:1
+SG_12_4: done=True fails=4 k2:2 k6:2
+SG_12_5: done=True fails=2 k2:1 k6:1
+SG_13_1: done=True fails=0 
+SG_14_1: done=True fails=2 k2:1 k14:1
+SG_14_2: done=True fails=2 k2:1 k14:1
+SG_15_1: done=True fails=0 
+SG_16_1: done=True fails=4 k2:1 k4:1 k8:1 k16:1
+SG_16_2: done=True fails=2 k2:1 k4:1
+SG_16_3: done=True fails=7 k2:3 k4:1 k6:3
+SG_16_4: done=True fails=5 k2:3 k4:2
+SG_16_5: done=True fails=5 k2:2 k4:2 k8:1
+SG_16_6: done=True fails=5 k2:2 k4:2 k8:1
+SG_16_7: done=True fails=4 k2:2 k4:1 k8:1
+SG_16_8: done=True fails=5 k2:2 k4:2 k8:1
+SG_16_9: done=True fails=4 k2:1 k4:2 k8:1
+SG_16_10: done=True fails=5 k2:2 k4:1 k6:2
+SG_16_11: done=True fails=7 k2:3 k4:1 k6:3
+SG_16_12: done=True fails=3 k2:2 k4:1
+SG_16_13: done=True fails=4 k2:2 k4:2
+SG_16_14: done=True fails=3 k2:1 k6:1 k14:1
+SG_17_1: done=True fails=0 
+SG_18_1: done=True fails=3 k2:1 k6:1 k18:1
+SG_18_2: done=True fails=3 k2:1 k6:1 k18:1
+SG_18_3: done=True fails=4 k2:1 k6:2 k18:1
+SG_18_4: done=True fails=3 k2:1 k6:1 k18:1
+SG_18_5: done=True fails=3 k2:1 k6:1 k18:1
+SG_19_1: done=True fails=0 
+SG_20_1: done=True fails=4 k2:1 k4:1 k10:1 k20:1
+SG_20_2: done=True fails=4 k2:1 k4:1 k10:1 k20:1
+SG_20_3: done=True fails=4 k2:1 k4:1 k10:1 k20:1
+SG_20_4: done=True fails=4 k2:2 k10:2
+SG_20_5: done=True fails=2 k2:1 k10:1
+SG_21_1: done=True fails=0 
+SG_21_2: done=True fails=0 
+SG_22_1: done=True fails=2 k2:1 k22:1
+SG_22_2: done=True fails=2 k2:1 k22:1
+SG_23_1: done=True fails=0 
+SG_24_1: done=True fails=6 k2:1 k4:1 k6:1 k8:1 k12:1 k24:1
+SG_24_2: done=True fails=6 k2:1 k4:1 k6:1 k8:1 k12:1 k24:1
+SG_24_3: done=True fails=3 k2:1 k4:1 k6:1
+SG_24_4: done=True fails=6 k2:1 k4:2 k6:1 k12:2
+SG_24_5: done=True fails=8 k2:2 k4:2 k6:2 k12:2
+SG_24_6: done=True fails=6 k2:2 k4:1 k6:2 k12:1
+SG_24_7: done=True fails=6 k2:2 k4:1 k6:2 k12:1
+SG_24_8: done=True fails=8 k2:3 k4:1 k6:3 k12:1
+SG_24_9: done=True fails=6 k2:2 k4:1 k6:2 k12:1
+SG_24_10: done=True fails=6 k2:2 k4:1 k6:2 k12:1
+SG_24_11: done=True fails=4 k2:1 k4:1 k6:1 k12:1
+SG_24_12: done=True fails=4 k2:2 k4:1 k6:1
+SG_24_13: done=True fails=7 k2:3 k6:4
+SG_24_14: done=True fails=6 k2:2 k6:4
+SG_24_15: done=True fails=3 k2:1 k6:2
+classification: 230 failing representatives: {'E1': 154, 'E1+E2': 59, 'E2': 17}; E2-only cases: [(8, 5, 6), (16, 3, 6), (16, 10, 6), (16, 11, 6), (16, 14, 6), (16, 14, 14), (24, 13, 6), (24, 14, 6), (24, 15, 6)]

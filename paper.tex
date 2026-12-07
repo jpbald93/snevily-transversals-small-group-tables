@@ -1,0 +1,526 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+\usepackage{newunicodechar}
+\usepackage{amssymb}
+\usepackage{newunicodechar}
+\newunicodechar{⋊}{\ensuremath{\rtimes}}
+\newunicodechar{∖}{\ensuremath{\setminus}}
+\newunicodechar{⁻}{\ensuremath{{}^{-}}}
+\newunicodechar{⁰}{\ensuremath{{}^{0}}}
+\newunicodechar{₁}{\ensuremath{{}_{1}}}
+\newunicodechar{₂}{\ensuremath{{}_{2}}}
+\newunicodechar{₃}{\ensuremath{{}_{3}}}
+\newunicodechar{₄}{\ensuremath{{}_{4}}}
+\newunicodechar{₅}{\ensuremath{{}_{5}}}
+\newunicodechar{₆}{\ensuremath{{}_{6}}}
+\newunicodechar{₇}{\ensuremath{{}_{7}}}
+\newunicodechar{₈}{\ensuremath{{}_{8}}}
+\newunicodechar{₉}{\ensuremath{{}_{9}}}
+\newunicodechar{₀}{\ensuremath{{}_{0}}}
+\newunicodechar{ₙ}{\ensuremath{{}_{n}}}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{longtable}
+\usepackage{seqsplit}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\small}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\providecommand{\textquotesingle}{'}
+\providecommand{\textquotedbl}{"}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% A declaration of the development; the anchors resolve against the pinned tree.
+\urlstyle{tt}
+\newcommand{\src}[2]{\texttt{#1}:#2}
+
+\title{Transversals in subsquares of small group tables:\\[2pt]
+Snevily's problem for non-abelian groups of odd order}
+\author{Josh Bald\\ \small Independent researcher, Ontario, Canada\\ \small\texttt{jpbald93@gmail.com}\\
+\small ORCID: \texttt{0009-0002-1317-6489}
+\thanks{\copyright~2026 Josh Bald. Licensed under CC BY 4.0
+(\url{https://creativecommons.org/licenses/by/4.0/}). The accompanying Lean code is licensed under
+the Apache License 2.0.}}
+\date{7 December 2026}
+\emergencystretch=3em
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Snevily conjectured in 1999 that every k $\times$ k subsquare of the multiplication table of an abelian group of odd order has a transversal; Arsovski proved this in 2011. For arbitrary groups, Müyesser and Pokrovskiy (2025) characterised the subsquares without transversals, but only for subsquares of size at least an unspecified constant n$_0$; for groups of odd order their theorem says that every such subsquare has a transversal. We look at the small sizes that this leaves open. By an exhaustive computer search, reduced by the symmetries of the problem, we show that every subsquare of the multiplication table of every group of odd order less than 39 has a transversal; the new cases are the three non-abelian groups of orders 21 and 27, which needed about 2.9 $\times$ 10$^{10}$ transversal searches after symmetry reduction. For each of the 17 non-abelian groups of odd order between 39 and 99 we verify the same for all subsquares of size k $\le$ k$_0$(G) or k $\ge$ \textbar G\textbar{} $-$ k$_1$(G), and we prove the cases k $\le$ 4 (with a small computer enumeration for k = 4) and k $\ge$ \textbar G\textbar{} $-$ 1 for every group of odd order. For groups of even order we check all groups of order at most 24 and all subsquare sizes: the subsquares without transversals are exactly the two families of Müyesser and Pokrovskiy, so their published conjecture holds for every subsquare size in these groups. The symmetry lemma, the quadrangle criterion, the cases k $\le$ 3 and k $\ge$ \textbar G\textbar{} $-$ 1, and the non-existence of transversals for the Akbari--Alipour family in an arbitrary group are formalised in Lean 4 with Mathlib, and the case k = 4 is reduced there to one explicitly stated finite lemma.
+\end{abstract}
+
+\hypertarget{introduction}{%
+\section{Introduction}\label{introduction}}
+
+Let G be a finite group and let A, B $\subseteq$ G with \textbar A\textbar{} = \textbar B\textbar{} = k. The subsquare A $\times$ B of the multiplication table of G is the k $\times$ k array with rows indexed by A, columns indexed by B, and entry ab in position (a, b). A transversal of A $\times$ B is a bijection $\pi$ : A $\to$ B such that the k products a $\pi$(a), a $\in$ A, are pairwise distinct; equivalently, a choice of k cells, one in each row and each column, with distinct entries.
+
+Question 1.1 (Snevily's problem for all groups of odd order). Let G be a group of odd order. Does every subsquare A $\times$ B of the multiplication table of G have a transversal?
+
+For abelian G this is the first part of Snevily's conjecture {[}Snevily 1999{]}. Alon {[}2000{]} proved it for groups of prime order, Dasgupta, Károlyi, Serra and Szegedy {[}2001{]} for cyclic groups of odd order, and Arsovski {[}2011{]} for all abelian groups of odd order (see also Feng--Sun--Xiang {[}2011{]} and Harcos--Károlyi--Kós {[}2011{]}). The polynomial and character methods behind these proofs use commutativity in an essential way.
+
+For arbitrary groups, Müyesser and Pokrovskiy {[}2025, Theorem 1.5{]} proved that there is an n$_0$ such that, for every finite group G and all A, B $\subseteq$ G with \textbar A\textbar{} = \textbar B\textbar{} = k $\ge$ n$_0$, the subsquare A $\times$ B has a transversal unless it belongs to one of the following two families.
+
+(E1) A = xH and B = Hy for some x, y $\in$ G and a subgroup H $\le$ G that violates the Hall--Paige condition (its Sylow 2-subgroups are cyclic and nontrivial).
+
+(E2) x$^{-1}$A = H ∖ \{a$_1$, a$_2$\} and By$^{-1}$ = H ∖ \{b$_1$, b$_2$\} for some x, y $\in$ G and an elementary abelian 2-subgroup H $\le$ G, where a$_1$ $\ne$ a$_2$ and b$_1$ $\ne$ b$_2$ are elements of H with a$_1$a$_2$b$_1$b$_2$ = e.
+
+The subsquares in (E1) have no transversal because A $\times$ B is isotopic to the multiplication table of H, which has none by Hall and Paige {[}1955{]}; the family (E2) is due to Akbari and Alipour {[}2004{]} (see Lemma 3.2 below). A group of odd order has neither kind of subgroup, so {[}Müyesser--Pokrovskiy 2025, Theorem 1.5{]} answers Question 1.1 positively for all subsquares of size at least n$_0$. Earlier, Montgomery, Pokrovskiy and Sudakov {[}2019, Corollary 1.8{]} had shown that such subsquares contain (1 $-$ o(1))k disjoint transversals unless A and B are close to cosets of a subgroup. The constant n$_0$ is not explicit, and the small cases of Question 1.1 for non-abelian groups seem not to have been examined computationally. This note settles them for small groups.
+
+\hypertarget{the-theorem}{%
+\subsection{The theorem}\label{the-theorem}}
+
+Theorem 1.2. Every subsquare of the multiplication table of every group of odd order less than 39 has a transversal.
+
+The abelian groups are covered by Arsovski's theorem, and the non-abelian groups of odd order less than 39 are Z$_7$ ⋊ Z$_3$ (SmallGroup(21,1)), the Heisenberg group He$_3$ of order 27 and exponent 3 ({[}27,3{]}), and Z$_9$ ⋊ Z$_3$ ({[}27,4{]}). For these three groups Theorem 1.2 is the result of an exhaustive search over all pairs (A, B) up to the symmetries of the problem (Section 4). For Z$_7$ ⋊ Z$_3$ this is a few seconds of computation; for the two groups of order 27 it is about 5.8 $\times$ 10$^{10}$ representative pairs (A, B), of which 2.9 $\times$ 10$^{10}$ remain after the inversion reduction, and took about 77 CPU-minutes.
+
+Theorem 1.3. Let G be one of the 17 non-abelian groups of odd order 39 $\le$ n $\le$ 99. Then every k $\times$ k subsquare of the multiplication table of G with k $\le$ k$_0$(G) or k $\ge$ n $-$ k$_1$(G) has a transversal, where k$_0$(G) and k$_1$(G) are the integers listed in Table 2: the small range is k $\le$ k$_0$(G) and the large range is k $\ge$ n $-$ k$_1$(G).
+
+The range in Theorem 1.3 starts with the following facts, which hold for all groups of odd order.
+
+Proposition 1.4. Let G be a group of odd order n and A, B $\subseteq$ G with \textbar A\textbar{} = \textbar B\textbar{} = k $\ge$ 1. If k $\le$ 4 or k $\ge$ n $-$ 1, then A $\times$ B has a transversal. More generally, for an arbitrary group G, every 3 $\times$ 3 subsquare has a transversal, and every 4 $\times$ 4 subsquare without an intercalate (a 2 $\times$ 2 subarray x y / y x with x $\ne$ y) has a transversal.
+
+The case k = 4 is computer-assisted: it reduces to an enumeration of 4 $\times$ 4 arrays satisfying the quadrangle criterion (Lemma 3.3). In Lean the case is split into a kernel-checked reduction and one explicitly stated finite lemma, \texttt{Residue} (\S{}5), which is exactly what that enumeration establishes.
+
+For groups of even order the question is which subsquares lack transversals. Section 7 of {[}Müyesser--Pokrovskiy 2025{]} states the characterisation as a conjecture for all sizes.
+
+Conjecture 1.5 (Müyesser--Pokrovskiy 2025, Conjecture 7.1). Let G be a group and let A, B $\subseteq$ G with \textbar A\textbar{} = \textbar B\textbar{} = k. Then A $\times$ B has a transversal unless it is of type (E1) or (E2).
+
+Here our search confirms the conjecture for all subsquare sizes in small groups.
+
+Theorem 1.6. Let G be a group of order at most 24, and let A, B $\subseteq$ G with \textbar A\textbar{} = \textbar B\textbar{} = k $\ge$ 1. Then A $\times$ B has no transversal if and only if (A, B) is of type (E1) or (E2).
+
+So in groups of order at most 24 there are no ``sporadic'' small subsquares without transversals. Theorem 1.6 covers all 73 groups of order between 2 and 24 in the SmallGroups library {[}Besche--Eick--O'Brien 2002; GAP{]}.
+
+\hypertarget{what-is-formalised}{%
+\subsection{What is formalised}\label{what-is-formalised}}
+
+The hand-proved parts of this note are formalised in Lean 4 (Mathlib v4.25.0) in the three files \texttt{Snevily/\allowbreak SnevilySubsquare.\allowbreak lean}, \texttt{Snevily/\allowbreak General.\allowbreak lean} and \texttt{Snevily/\allowbreak K4.\allowbreak lean} of the supplement (1 014 lines with the bridge, no \texttt{sorry}, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only): Lemma 3.1, Lemma 3.3, Lemma 3.2 for the family (E2) in an arbitrary group, and Proposition 1.4 for k $\le$ 3, for k $\ge$ n $-$ 1 and, at k = 4, everything except the one finite lemma \texttt{Residue} of Section 5. Section 5 lists the formal statements. The exhaustive searches, the enumeration behind \texttt{Residue} and the family (E1) are not formalised; the searches and the enumeration are reproducible programs with independent re-derivations reported in Section 6.
+
+\hypertarget{what-is-not-claimed}{%
+\subsection{What is not claimed}\label{what-is-not-claimed}}
+
+Theorem 1.6 verifies Conjecture 1.5 for all groups of order at most 24; it is not a new characterisation, and the general statement for all sizes remains the conjecture. Nothing here settles Question 1.1 for non-abelian groups of odd order in general: the searches are exhaustive only below 39 and partial for 39 $\le$ n $\le$ 99. The middle ranges, and any explicit value of n$_0$, remain open.
+
+\hypertarget{setup-and-statements}{%
+\section{Setup and statements}\label{setup-and-statements}}
+
+Throughout, G is a group written multiplicatively with identity e, and A, B are finite subsets of G written as finsets. The subsquare A $\times$ B has entry ab in cell (a, b). A transversal is a bijection $\pi$ : A $\to$ B whose products a $\pi$(a) are pairwise distinct. An intercalate is a 2 $\times$ 2 subarray of the form x y / y x with x $\ne$ y.
+
+The two exception families are those of Section 1, with the hypotheses of (E2) as stated there: H is an elementary abelian 2-subgroup, a$_1$ $\ne$ a$_2$ and b$_1$ $\ne$ b$_2$ lie in H, and a$_1$a$_2$b$_1$b$_2$ = e. Since k = \textbar H\textbar{} $-$ 2 and k $\ge$ 1, this forces \textbar H\textbar{} $\ge$ 4; conversely, with \textbar H\textbar{} $\ge$ 4 and two distinct deleted elements in each pair, \textbar A\textbar{} = \textbar B\textbar{} = \textbar H\textbar{} $-$ 2 $\ge$ 2.
+
+The formal counterparts are, in the notation of Section 5:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{HasTransversal\ A\ B}: there is a finset T $\subseteq$ A $\times$ B of cells with \textbar T\textbar{} = \textbar A\textbar{} = \textbar B\textbar{} on which both projections and the product (a, b) $\mapsto$ ab are injective;
+\item
+  \texttt{hasTransversal\_iff\_bij}: this is equivalent to the definition above, a bijection $\pi$ : A $\to$ B with distinct products (the layer-10 bridge, Section 5).
+\end{itemize}
+
+\hypertarget{the-elementary-proofs}{%
+\section{The elementary proofs}\label{the-elementary-proofs}}
+
+Lemma 3.1 (symmetries). Let g, c, h $\in$ G and $\varphi$ $\in$ Aut(G). The following pairs all have a transversal or all have none:
+
+\begin{Verbatim}
+(A, B),      (g φ(A) c, c⁻¹ φ(B) h),      (B⁻¹, A⁻¹).
+\end{Verbatim}
+
+Proof. If $\pi$ is a transversal of A $\times$ B, then g$\varphi$(a)c $\mapsto$ c$^{-1}$$\varphi$($\pi$(a))h is a transversal of the second pair, since its products are g$\varphi$(a$\pi$(a))h, and $\pi$(a)$^{-1}$ $\mapsto$ a$^{-1}$ is a transversal of B$^{-1}$ $\times$ A$^{-1}$, since its products are (a$\pi$(a))$^{-1}$. These maps are invertible.
+
+Lemma 3.2. Pairs of type (E1) or (E2) have no transversal.
+
+Proof. By Lemma 3.1 we may take x = y = e. For (E1), a transversal of H $\times$ H is a complete mapping of H, which does not exist when the Sylow 2-subgroups of H are cyclic and nontrivial {[}Hall--Paige 1955{]}. For (E2), write H additively; \textbar H\textbar{} $\ge$ 4 since k $\ge$ 1, so the sum of the elements of H is 0. If $\pi$ were a transversal, the k = \textbar H\textbar{} $-$ 2 distinct sums a + $\pi$(a) would be H ∖ \{c$_1$, c$_2$\} with c$_1$ $\ne$ c$_2$. Since adding all elements of H gives 0 and each element is its own inverse, the sum of the elements of H ∖ \{c$_1$, c$_2$\} is c$_1$ + c$_2$; on the other hand that same sum equals the sum over a of (a + $\pi$(a)), which is the sum of the elements of A plus the sum of the elements of B, that is a$_1$ + a$_2$ + b$_1$ + b$_2$ = 0. Hence
+
+\begin{Verbatim}
+c₁ + c₂ = 0,
+\end{Verbatim}
+
+a contradiction, since c$_1$ + c$_2$ = 0 forces c$_1$ = c$_2$ in characteristic two.
+
+Lemma 3.3 (quadrangle criterion). Let L = (a(i) b(j)) be a k $\times$ k subsquare of the multiplication table of a group, with rows a(1), \ldots, a(k) and columns b(1), \ldots, b(k), so that the entry in row i and column j is L(i, j) = a(i) b(j). If L(i$_1$, j$_1$) = L(i$_2$, j$_2$), L(i$_1$, l$_1$) = L(i$_2$, l$_2$) and L(m$_1$, j$_1$) = L(m$_2$, j$_2$), then L(m$_1$, l$_1$) = L(m$_2$, l$_2$). If the group has odd order, L contains no intercalate.
+
+Proof. The first two equalities give a(i$_2$)$^{-1}$a(i$_1$) = b(j$_2$)b(j$_1$)$^{-1}$ = b(l$_2$)b(l$_1$)$^{-1}$, and the third gives a(m$_2$)$^{-1}$a(m$_1$) = b(j$_2$)b(j$_1$)$^{-1}$; hence a(m$_2$)$^{-1}$a(m$_1$) = b(l$_2$)b(l$_1$)$^{-1}$, which is the claim. An intercalate a$_i$b$_j$ = a$_i$$'$b$_j$$'$, a$_i$b$_j$$'$ = a$_i$$'$b$_j$ (i $\ne$ i$'$, j $\ne$ j$'$) gives u = b$_j$$'$b$_j$$^{-1}$ = b$_j$b$_j$$'$$^{-1}$ = u$^{-1}$ with u $\ne$ e, an involution.
+
+Proof of Proposition 1.4. For k = 0 and k = 1 there is nothing to prove. Let k = 2, A = \{a$_1$, a$_2$\}, B = \{b$_1$, b$_2$\}, and suppose neither bijection works: a$_1$b$_1$ = a$_2$b$_2$ and a$_1$b$_2$ = a$_2$b$_1$. Then a$_2$$^{-1}$a$_1$ = b$_2$b$_1$$^{-1}$ = b$_1$b$_2$$^{-1}$, so u = b$_2$b$_1$$^{-1}$ satisfies u = u$^{-1}$; in a group of odd order this forces u = e, i.e.~b$_1$ = b$_2$, a contradiction.
+
+Let k = 3; here G is arbitrary. The six bijections A $\to$ B correspond to the six diagonals of the 3 $\times$ 3 array (sets of three cells meeting each row and column once). Two cells in different rows and different columns lie in exactly one diagonal, since the third cell is then forced. Suppose that no diagonal is a transversal. Then each of the six diagonals contains two cells with the same entry. Equal entries never share a row or a column, so a symbol occurring t $\in$ \{2, 3\} times occupies t cells in distinct rows and columns; for t = 2 these lie in one diagonal, and for t = 3 the three cells form a diagonal themselves. Hence each repeated symbol accounts for exactly one diagonal, and at least six repeated symbols are needed, using at least 12 \textgreater{} 9 cells. This contradiction proves the case k = 3.
+
+Let k = 4. Whether A $\times$ B has a transversal depends only on which cells carry equal entries, so we may relabel the entries by 0, 1, 2, \ldots{} in order of first appearance (row by row); the first row is then 0, 1, 2, 3. The program \texttt{k4\_quadrangle.c} enumerates all 4 $\times$ 4 arrays with distinct entries in each row and column, labelled in this way and without intercalates: there are 10 707 573 of them, 576 have no transversal, and none of these 576 satisfies the quadrangle criterion of Lemma 3.3. By Lemma 3.3 a 4 $\times$ 4 subsquare without intercalates therefore has a transversal; in a group of odd order there are no intercalates. As an independent check, \texttt{k4\_unionfind.c} enumerates the arrays compatible with the equations a(i$'$)$^{-1}$a(i) = b(j$'$)b(j)$^{-1}$ for equal cells and with the absence of involutions (closing the equations under equality with a union--find structure and pruning partial arrays); it finds 1 134 909 arrays, all with a transversal. That second check covers only groups without involutions, i.e.~the odd-order case; without the involution condition the same program finds 18 arrays without a transversal, among them a row permutation of the table of Z$_4$.
+
+If k = \textbar G\textbar, then $\pi$(a) = a works because x $\mapsto$ x$^{2}$ is a bijection of a group of odd order. If k = n $-$ 1, say A = G ∖ \{a\} and B = G ∖ \{b\}, then $\pi$(x) = xa$^{-1}$b maps A onto B, and the products x$\pi$(x) = x$^{2}$a$^{-1}$b are distinct for the same reason.
+
+\hypertarget{the-computation}{%
+\section{The computation}\label{the-computation}}
+
+\hypertarget{reduction-by-symmetry}{%
+\subsection{Reduction by symmetry}\label{reduction-by-symmetry}}
+
+Let $\Gamma$ be the group of permutations of G of the form x $\mapsto$ g$\varphi$(x)c with g, c $\in$ G, $\varphi$ $\in$ Aut(G). Since the two-sided translations x $\mapsto$ gxc that are automorphisms are exactly the conjugations (such a map fixes e, so c = g$^{-1}$),
+
+\begin{Verbatim}
+|Γ| = n²/|Z(G)| · |Aut(G)|/|Inn(G)| = n |Aut(G)|.
+\end{Verbatim}
+
+By Lemma 3.1 it suffices to check the pairs (A, B) in which A runs over representatives of the $\Gamma$-orbits of k-subsets and B runs over representatives of the classes of k-subsets under right translation B $\mapsto$ Bh. Indeed, any pair is equivalent to one with A a representative, using (g, c, $\varphi$); the right translation of B is then free.
+
+The inversion symmetry gives a further factor of about two. Let $\alpha$(X) denote the index of the $\Gamma$-orbit of a k-set X, and let $\iota$ be the involution on orbit indices induced by X $\mapsto$ X$^{-1}$ (well defined because (g$\varphi$(X)c)$^{-1}$ = c$^{-1}$$\varphi$(X$^{-1}$)g$^{-1}$). For a pair (A, B) the ordered pair ($\alpha$(A), $\alpha$(B)) is invariant under the first symmetry of Lemma 3.1, and the second symmetry sends it to ($\iota$$\alpha$(B), $\iota$$\alpha$(A)). We skip a pair when ($\iota$$\alpha$(B), $\iota$$\alpha$(A)) is lexicographically smaller than ($\alpha$(A), $\alpha$(B)): its image under inversion is equivalent to a pair whose $\Gamma$-orbit pair is ($\iota$$\alpha$(B), $\iota$$\alpha$(A)), and that pair is not itself skipped, since its own image under inversion has the larger orbit pair ($\alpha$(A), $\alpha$(B)). When the two orbit pairs coincide nothing is skipped.
+
+\hypertarget{implementation}{%
+\subsection{Implementation}\label{implementation}}
+
+The program \texttt{snev.c} enumerates the orbits of $\Gamma$ (and of the right translations) on k-subsets with a visited bitmap indexed by the colexicographic rank, breadth-first from the smallest unvisited set, applying left and right multiplication by generators of G and generators of Aut(G). It checks that the orbit sizes add up to C(n, k) and that each divides \textbar $\Gamma$\textbar. For each pair it searches for a transversal by depth-first search over the rows with bitmasks of used columns and used entries. For groups of even order the search is stopped after 10$^{6}$ nodes; if the pair is then recognised as type (E1) it is recorded as a failure on the strength of Hall--Paige, and otherwise the search is resumed without limit. This shortcut never asserts that a transversal exists, and it was never used for groups of odd order. Finally, a few searches for large k are slow for the depth-first search although a transversal exists. In the runs for groups of even order and in the partial runs for the groups of orders 81 and 93, a search that is not settled after a fixed number of nodes (10$^{8}$, respectively 2 $\times$ 10$^{6}$) is reported as hard; each hard pair was then decided with the CP-SAT solver of OR-Tools (\texttt{resolve\_hard.py}), and the transversal it returned was checked. There were 2 hard pairs in the even-order runs (k = 23 in {[}24,9{]} and {[}24,15{]}) and 1076 in the partial runs (1071 in the groups of order 81, with k $\ge$ 77, and 5 in {[}93,1{]}, with k = 90); every one has a transversal, and all 1078 recorded permutations were re-verified cell by cell in the present run (Section 6). The exhaustive runs for orders 21 and 27 and the partial runs for orders 39 to 75 had no node limit and needed no solver (the largest of these partial-run searches used about 4.4 $\times$ 10$^{8}$ nodes, for {[}75,2{]} with k = 71).
+
+Group tables come from two independent sources: tables built from explicit presentations in Python, and tables exported from the SmallGroups library of GAP 4.12.1 {[}GAP; Besche--Eick--O'Brien 2002{]} together with generators of Aut(G). GAP identifies the hand-built groups as {[}21,1{]}, {[}27,3{]}, {[}27,4{]}, {[}39,1{]}, {[}55,1{]}, {[}57,1{]}, {[}63,1{]}, {[}63,3{]}, {[}75,2{]} with the same \textbar Aut(G)\textbar.
+
+\hypertarget{groups-of-odd-order-below-39}{%
+\subsection{Groups of odd order below 39}\label{groups-of-odd-order-below-39}}
+
+Table 1 summarises the exhaustive runs behind Theorem 1.2; the counts per k are in Appendix A. No pair without a transversal was found. A search visits about 18 nodes on average (for Z$_9$ ⋊ Z$_3$); the largest single search used about 1.4 $\times$ 10$^{6}$ nodes (for He$_3$ with large k, before the most-constrained-row fallback was added to \texttt{snev.c}). The runs used the two-core build described in the supplement; the 77 CPU-minutes are about 40 minutes of wall time on those two cores. At k $\le$ 27 both masks fit in one machine word and a search almost always succeeds on its first branch, which is why a single core settles about 6 $\times$ 10$^{6}$ pairs per second.
+
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbar Aut G\textbar{}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+A-orbits
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+pairs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+checked
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+max nodes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+fails
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Z$_7$ ⋊ Z$_3$ {[}21,1{]} & 42 & 2 703 & 32 207 425 & 16 612 725 & 12 654 & 0 \\
+He$_3$ {[}27,3{]} & 432 & 13 121 & 6 871 368 239 & 3 460 411 779 & 1 440 693 & 0 \\
+Z$_9$ ⋊ Z$_3$ {[}27,4{]} & 54 & 95 111 & 50 762 171 879 & 25 337 569 006 & 5 977 & 0 \\
+\end{longtable}}
+
+Table 1. Exhaustive search for the non-abelian groups of odd order below 39, all k = 1, \ldots, n.~Pairs: representative pairs (A, B) before the inversion reduction; checked: pairs searched; max nodes: largest depth-first search; fails: pairs without a transversal.
+
+\hypertarget{the-partial-verification-for-39-n-99}{%
+\subsection{The partial verification for 39 $\le$ n $\le$ 99}\label{the-partial-verification-for-39-n-99}}
+
+Table 2 gives the ranges of Theorem 1.3. For each group we ran k = 3, 4, \ldots{} upwards and k = n $-$ 2, n $-$ 3, \ldots{} downwards as long as the estimated number of representative pairs, C(n, k)$^{2}$/(2n$^{2}$\textbar Aut(G)\textbar), stayed below 4 $\times$ 10$^{8}$ (small k) or 3 $\times$ 10$^{5}$ (large k, where each search is slower); for {[}39,1{]} the large range was run further, down to k = 33. The cases k $\le$ 4 and k $\ge$ n $-$ 1 are also covered by Proposition 1.4.
+
+{\scriptsize\begin{longtable}[]{@{}llllll@{}}
+\toprule\noalign{}
+group & \textbar Aut G\textbar{} & small k & large k & pairs checked & fails \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{[}39,1{]} & 156 & k $\le$ 6 & k $\ge$ 33 & 49 523 829 & 0 \\
+{[}55,1{]} & 110 & k $\le$ 5 & k $\ge$ 51 & 19 586 291 & 0 \\
+{[}57,1{]} & 342 & k $\le$ 5 & k $\ge$ 53 & 8 876 552 & 0 \\
+{[}63,1{]} & 126 & k $\le$ 5 & k $\ge$ 60 & 54 232 144 & 0 \\
+{[}63,3{]} & 252 & k $\le$ 5 & k $\ge$ 59 & 31 585 320 & 0 \\
+{[}75,2{]} & 1200 & k $\le$ 5 & k $\ge$ 71 & 25 918 854 & 0 \\
+{[}81,3{]} & 972 & k $\le$ 5 & k $\ge$ 77 & 77 153 569 & 0 \\
+{[}81,4{]} & 486 & k $\le$ 5 & k $\ge$ 78 & 135 737 554 & 0 \\
+{[}81,6{]} & 162 & k $\le$ 5 & k $\ge$ 78 & 360 013 400 & 0 \\
+{[}81,7{]} & 324 & k $\le$ 5 & k $\ge$ 78 & 189 848 234 & 0 \\
+{[}81,8{]} & 324 & k $\le$ 5 & k $\ge$ 78 & 189 739 756 & 0 \\
+{[}81,9{]} & 972 & k $\le$ 5 & k $\ge$ 77 & 68 030 635 & 0 \\
+{[}81,10{]} & 486 & k $\le$ 5 & k $\ge$ 78 & 126 114 958 & 0 \\
+{[}81,12{]} & 23328 & k $\le$ 6 & k $\ge$ 77 & 657 669 844 & 0 \\
+{[}81,13{]} & 2916 & k $\le$ 5 & k $\ge$ 77 & 42 326 012 & 0 \\
+{[}81,14{]} & 1296 & k $\le$ 5 & k $\ge$ 77 & 63 867 643 & 0 \\
+{[}93,1{]} & 930 & k $\le$ 5 & k $\ge$ 90 & 181 452 329 & 0 \\
+\end{longtable}}
+
+Table 2. Partial verification for the non-abelian groups of odd order 39 $\le$ n $\le$ 99 (GAP SmallGroups ids). Together with Proposition 1.4, every subsquare of size k in the two listed ranges has a transversal.
+
+\hypertarget{groups-of-order-at-most-24}{%
+\subsection{Groups of order at most 24}\label{groups-of-order-at-most-24}}
+
+We ran \texttt{snev.c} on all 73 groups of order 2 $\le$ n $\le$ 24 exported from SmallGroups (odd orders included), for every k = 1, \ldots, n, and classified every failing representative pair with the independent script \texttt{classify\_exceptions.py}, which tests directly whether a pair is of type (E1) (left and right cosets of one subgroup violating the Hall--Paige condition) or (E2) (inside a left and a right coset of an elementary abelian 2-subgroup H of order k + 2, with a$_1$a$_2$b$_1$b$_2$ = e for the missing elements). There were 230 failing representative pairs: 154 of type (E1) only, 59 of both types (all with k = 2, A = B = \{e, t\} for an involution t lying in a Klein four-subgroup), and 17 of type (E2) only, distributed over nine group and size combinations: {[}8,5{]} (k = 6), {[}16,3{]} (k = 6), {[}16,10{]} (k = 6), {[}16,11{]} (k = 6), {[}16,14{]} (k = 6 and k = 14), {[}24,13{]} (k = 6), {[}24,14{]} (k = 6) and {[}24,15{]} (k = 6); and 0 of neither type.
+
+Proof of Theorem 1.6. By Lemma 3.2, pairs of type (E1) or (E2) have no transversal. Conversely, both families are closed under the symmetries of Lemma 3.1: if A = xH and B = Hy then g$\varphi$(A)c = g$\varphi$(x)c $\cdot$ H$'$ and c$^{-1}$$\varphi$(B)h = H$'$ $\cdot$ c$^{-1}$$\varphi$(y)h with H$'$ = c$^{-1}$$\varphi$(H)c, and (B$^{-1}$, A$^{-1}$) = (y$^{-1}$H, Hx$^{-1}$); the same computation applies to (E2), and the map x $\mapsto$ c$^{-1}$$\varphi$(x)c preserves the relation a$_1$a$_2$b$_1$b$_2$ = e in the abelian group H$'$. Every pair without a transversal is equivalent to a failing representative pair, and all of these are of type (E1) or (E2).
+
+For cyclic groups the family (E2) is empty for k $\ge$ 1 (an elementary abelian 2-subgroup of a cyclic group has order at most 2), and the subgroups violating the Hall--Paige condition are exactly the subgroups of even order. Theorem 1.6 therefore contains the following case of the second part of Snevily's conjecture {[}Snevily 1999, Conjecture 2{]}, {[}Montgomery--Pokrovskiy--Sudakov 2019, Conjecture 1.6(ii){]}, which is still open in general (it is covered for large subsquares by {[}Müyesser--Pokrovskiy 2025, Theorem 1.4{]}).
+
+Corollary 4.1. Let n $\le$ 24 be even. A subsquare A $\times$ B of the addition table of Zₙ has no transversal if and only if A and B are translates of the same subgroup of even order.
+
+\hypertarget{reliability}{%
+\subsection{Reliability}\label{reliability}}
+
+We cross-checked the search code in three ways. (1) For all 16 groups of even order 4 to 12 (built by hand in \texttt{groups.py}), an independent Python program (\texttt{crosscheck.py}) tested all pairs (A, B) of k-subsets, for every k, with plain backtracking, and grouped the failing pairs into orbits of the full symmetry group of Lemma 3.1 by brute force; the sets of orbits agree with those of \texttt{snev.c} in every case. (2) The orbit enumeration is checked internally (orbit sizes sum to C(n, k) and divide \textbar $\Gamma$\textbar; $\iota$ is an involution). (3) Group tables and automorphism groups were checked against GAP as described above, and \texttt{snev.c} verifies associativity of each table and that each automorphism generator is a homomorphism.
+
+The present version adds a stronger check, reported in Section 6: an independent re-implementation of the whole computation, written from scratch for this verification and sharing no code with \texttt{snev.c}, reproduces the orbit counts (also by Burnside's lemma, independently of any enumeration), the checked counts and the zero failure counts, and verifies every transversal it finds cell by cell.
+
+\hypertarget{formalisation-in-lean}{%
+\section{Formalisation in Lean}\label{formalisation-in-lean}}
+
+The development is three files in the namespace \texttt{SnevilySub} (Lean 4.25.0 and Mathlib v4.25.0, a few seconds per file to check once Mathlib is built): \texttt{Snevily/\allowbreak SnevilySubsquare.\allowbreak lean} (561 lines) with the definitions and the elementary lemmas, \texttt{Snevily/\allowbreak General.\allowbreak lean} (165 lines) with Lemma 3.2 for a general group, and \texttt{Snevily/\allowbreak K4.\allowbreak lean} (174 lines) with Proposition 1.4 at k = 4. For finsets A, B of a group \texttt{Snevily/\allowbreak SnevilySubsquare.\allowbreak lean} defines
+
+\begin{Verbatim}
+def HasTransversal [Mul G] (A B : Finset G) : Prop :=
+  ∃ T : Finset (G × G), T ⊆ A ×ˢ B ∧ #T = #A ∧ #T = #B ∧
+    Set.InjOn Prod.fst (T : Set (G × G)) ∧ Set.InjOn Prod.snd (T : Set (G × G)) ∧
+      Set.InjOn (fun p : G × G => p.1 * p.2) (T : Set (G × G))
+\end{Verbatim}
+
+and the three files together prove the following.
+
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+paper
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lean theorem
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lemma 3.1 & \texttt{hasTransversal\_isotope\_iff}, \texttt{hasTransversal\_translate\_iff}, \texttt{hasTransversal\_inv\_iff} \\
+Lemma 3.2, family (E2), case G = H & \texttt{prod\_univ\_eq\_one\_of\_sq}, \texttt{not\_hasTransversal\_E2} \\
+Lemma 3.2, family (E2), arbitrary group & \texttt{hasTransversal\_map\_iff}, \texttt{not\_hasTransversal\_E2\_general} \\
+Lemma 3.3 & \texttt{quadrangle}, \texttt{no\_intercalate} \\
+Prop. 1.4, k = 3 (any group) & \texttt{latin3}, \texttt{hasTransversal\_card\_three} \\
+Prop. 1.4, k = 2, n $-$ 1, n & \texttt{hasTransversal\_card\_two}, \texttt{hasTransversal\_erase}, \texttt{hasTransversal\_univ} \\
+Prop. 1.4, k $\le$ 3 or k $\ge$ n $-$ 1 & \texttt{hasTransversal\_of\_small} \\
+Prop. 1.4, k = 4: a group subsquare satisfies the criterion & \texttt{quadrat\_mul} \\
+Prop. 1.4, k = 4: transport from the finite lemma & \texttt{k4\_of\_residue}, \texttt{hasTransversal\_card\_four\_of\_residue} \\
+\end{longtable}}
+
+Some remarks on the formal versions. Lemma 3.1 is proved for an arbitrary isotopy, i.e.~bijections $\alpha$, $\beta$, $\gamma$ of G with $\alpha$(x)$\beta$(y) = $\gamma$(xy); the maps x $\mapsto$ g$\varphi$(x)c, y $\mapsto$ c$^{-1}$$\varphi$(y)h, z $\mapsto$ g$\varphi$(z)h are a special case. The 3 $\times$ 3 case is proved for Latin arrays over an arbitrary type (\texttt{latin3}) by a case analysis over the six diagonals (3$^{6}$ cases, closed by \texttt{simp\_all}), rather than by the counting argument of the paper. The family (E2) is first proved for G = H an elementary abelian 2-group of order at least 4 (\texttt{not\_hasTransversal\_E2}); the key step is that the product of all elements of such a group is 1 (\texttt{prod\_univ\_eq\_one\_of\_sq}), proved by grouping the elements into the cosets \{x, xv\} of $\langle$v$\rangle$ for some v $\ne$ 1 (each has product v) and using that the quotient has even order. The family (E1) relies on the Hall--Paige theorem (no complete mapping when the Sylow 2-subgroups are cyclic and nontrivial), which is not in Mathlib and is not formalised here.
+
+For a general group, Lemma 3.2 is a composition of what was already there. \texttt{hasTransversal\_map\_iff} shows that the transversal property is invariant under an injective multiplicative map K $\to$ G, and the translate form of Lemma 3.1 with (x, 1, y) undoes the two translations, so x(H ∖ \{a$_1$, a$_2$\}) $\times$ (H ∖ \{b$_1$, b$_2$\})y has a transversal exactly when (H ∖ \{a$_1$, a$_2$\}) $\times$ (H ∖ \{b$_1$, b$_2$\}) does; that is the case G = H, and no commutativity of G is used (commutativity of H follows from h$^{2}$ = 1). This is \texttt{not\_hasTransversal\_E2\_general}, i.e.~Lemma 3.2 for the family (E2) as the paper states it. The formal statement takes H finite; in the paper that is not an extra hypothesis, since A and B are finite subsets of H, so H is finite whenever the subsquare is.
+
+The case k = 4 is formalised in the same shape the proof of Proposition 1.4 has, with one explicitly stated gap. \texttt{quadrat\_mul} proves that the subsquare a(i)b(j) of a group table satisfies the quadrangle criterion (the ratio argument of Lemma 3.3). The three congruence lemmas say that the transversal property, the criterion and the absence of an intercalate are preserved when two 4 $\times$ 4 arrays have the same equality pattern; \texttt{used} and \texttt{card\_used\_le} bound the entries of a 4 $\times$ 4 array by sixteen, which is what makes a finite statement over Fin n sufficient; and \texttt{k4\_of\_residue} transports such a statement to arrays over an arbitrary type. What remains, in \texttt{Snevily/\allowbreak K4.\allowbreak lean}, is
+
+\begin{Verbatim}
+def Residue : Prop :=
+  ∀ (n : ℕ) (_ : n ≤ 16) (L : Fin 4 → Fin 4 → Fin n),
+    RowsInj L → ColsInj L → Quadrat L → ¬ HasIntercalate L → HasTrav L
+\end{Verbatim}
+
+and \texttt{hasTransversal\_card\_four\_of\_residue} derives Proposition 1.4 at k = 4 from it: a 4 $\times$ 4 subsquare of the table of a group with no intercalate has a transversal. \texttt{Residue} is the enumeration of \S{}4 moved inside the kernel, and the kernel cannot run it. Under the canonical labelling of the proof of Proposition 1.4 there are 17 427 192 4 $\times$ 4 arrays with distinct entries in each row and column, of which 1 759 476 satisfy the quadrangle criterion and 18 have no transversal; \texttt{decide} cannot evaluate a loop of even 2 $\cdot$ 10$^{5}$ iterations (it fails on the recursion-depth limit, and overflows the stack once the limit is raised, the kernel having no tail-call elimination), and \texttt{native\_decide} is excluded by design, because a proof that rests on it rests on the compiler rather than on the kernel. The mathematical content behind \texttt{Residue} is the structure lemma ``a quadrangle 4 $\times$ 4 array with no transversal is a Latin square'', for which no proof was found; the local 2 $\times$ 2 block condition does not isolate the class (1 758 734 of the 1 759 476 quadrangle arrays fail it), so the gap is that lemma and not the bookkeeping around it. The enumeration of \S{}4 remains the evidence for \texttt{Residue}, and the paper's k = 4 claim is therefore computer-assisted in the same sense as before --- what changed is that it is now one named statement rather than an unformalised argument.
+
+The layer-10 bridge \texttt{hasTransversal\_iff\_bij} proves that \texttt{HasTransversal} is equivalent to the paper's definition by a bijection with distinct products, so the formal statements are statements about the paper's object and not about a replacement. To check: \texttt{lake\ exe\ cache\ get\ \&\&\ lake\ build\ \&\&\ lake\ env\ lean\ Check.\allowbreak lean}; \texttt{Check.\allowbreak lean} prints the statements and their axioms. The repository-level battery (layers 1--9: gate, tamper, conclusion mutations, contradiction probe, hypothesis ablation, linter, satisfiability, bridge inventory) also passes on the harnessed tree, with the verdict table in the deposit; in the present tree the layer-4 generator produced ten mutants over ten of the thirty-two statements the audit extracts, all ten rejected (nine by the checker and one at the heartbeat limit), and the report lists the other statements as shapes it does not mutate.
+
+\hypertarget{verification}{%
+\section{Verification}\label{verification}}
+
+The Lean tree is pinned at commit \texttt{b4bf0c7} (a git repository in the deposit; the tree builds 1114 jobs from its own unpack), Lean 4.25.0 with Mathlib v4.25.0 at \texttt{1ccd71f8}. The build completes with exit 0; \texttt{Check.\allowbreak lean} exits 0 and prints the fifteen headline statements with axioms \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}} (\texttt{quadrangle} and \texttt{quadrat\_mul} use \texttt{propext} only); \texttt{grep} finds no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom} in the tree. There are forty-two top-level declarations in the namespace --- twenty-one in \texttt{SnevilySubsquare.\allowbreak lean} (one a private helper), two in \texttt{Snevily/\allowbreak Bridge.\allowbreak lean}, three in \texttt{Snevily/\allowbreak General.\allowbreak lean} and sixteen in \texttt{Snevily/\allowbreak K4.\allowbreak lean} --- all compiled by the same build and on the same axioms; nineteen of them are the statements the gate requires, and eleven are the rows of the table in \S{}5.
+
+The computational claims were re-derived, not merely re-read. An independent program (\texttt{work/\allowbreak code/\allowbreak snev2.\allowbreak c}, written for this check, sharing no code with \texttt{snev.c}) recomputes the $\Gamma$-orbits and the right-translation classes itself, reproduces the A-orbit, B-class and checked counts of Tables 1, 3 and 5 exactly, and finds a transversal for every representative pair of the three groups of odd order below 39, with zero failures over 28 814 593 510 pairs; every transversal it returns is verified cell by cell before it is counted. For the 73 groups of order at most 24 the same program re-ran all 18 497 351 588 representative pairs and reproduced the classification exactly: 154 failing pairs of type (E1) only, 59 of both types, 17 of type (E2) only and 0 of neither, of which 214 were decided by search and the remaining 16 (15 full-table (E1) pairs and one (E2) pair) were classified directly because the search did not settle them inside its node limit. The orbit counts were also recomputed by Burnside's lemma from the fixed-point structure of $\Gamma$ and of the right translations, independently of any enumeration, and agree for all k in the three groups. The k = 4 enumeration was re-derived from scratch: 10 707 573 intercalate-free canonically labelled arrays, 576 without a transversal, none satisfying the quadrangle criterion. All 122 group tables in the supplement were checked for associativity, identity and inverses, each automorphism generator for being a homomorphism, and the stated \textbar Aut(G)\textbar{} against the order of the generated automorphism group. All 1078 hard-pair certificates in \texttt{logs/\allowbreak hard\_\allowbreak resolved.\allowbreak txt} were verified cell by cell (1076 in the odd-order partial runs, 2 in the even-order runs). What was not re-run: the CP-SAT solver itself (only its certificates were verified), the union--find cross-check of \S{}3, and the 10$^{8}$-node timing claims, which depend on the build.
+
+Layer 13 (blind re-formalisation) was run on the statements of Section 3: a model that saw only the paper's prose produced \texttt{verification/\allowbreak Blind.\allowbreak lean} with ten statements, and \texttt{verification/\allowbreak BlindCompare.\allowbreak lean} proves each of them equivalent to the corresponding statement of the development (the quadrangle criterion is the one place where the Lean statement is more general, using arbitrary index types). The layer-10 bridge, the layer-11 anchors and the layer-14 restatement audit are recorded in the deposit.
+
+\hypertarget{prior-art}{%
+\section{Prior art}\label{prior-art}}
+
+We searched, on 5--7 December 2026, arXiv (API queries for ``Snevily'' with ``non-abelian'', ``transversal'', ``subsquare''/``group table'', ``Hall--Paige''), Crossref, the web, GitHub code search restricted to Lean, Mathlib at the paper's pin, and the introduction and reference lists of {[}Müyesser--Pokrovskiy 2025{]}, {[}Montgomery--Pokrovskiy--Sudakov 2019{]}, the surveys of Wanless {[}2011{]} and Montgomery {[}2024{]}, and the preprint of Loukaki {[}2026{]}.
+
+What exists. The mathematical statements of Lemmas 2.1--2.3 and of Proposition 1.4 for k $\le$ 3 and k $\ge$ n $-$ 1 are classical: isotopy invariance of transversals, the quadrangle criterion (Frolov; Dénes--Keedwell), and the elementary small and large cases. The (E1) obstruction is Hall--Paige {[}1955{]}, the (E2) obstruction Akbari--Alipour {[}2004{]}, and the abelian case Arsovski {[}2011{]}. In Lean, the abelian case of Snevily's conjecture is proved in atlas-lean (\texttt{MathlibExt/\allowbreak Combinatorics/\allowbreak SnevilyTransversal.\allowbreak lean}, \texttt{conjecture\_holds}), and isotopy invariance of transversals of Latin squares is proved in the \texttt{formal-papers} library (\texttt{PaperLib/\allowbreak Combinatorics/\allowbreak LatinSquare/\allowbreak Order4.\allowbreak lean}, \texttt{Isotopic.hasTransversal\_iff}); the latter is the Latin-square case of Lemma 3.1, not the general subsquare statement used here.
+
+What does not exist, as far as these searches reach. We found no computation of transversals of subsquares of non-abelian group tables, and no finite verification of {[}Müyesser--Pokrovskiy 2025, Conjecture 7.1{]}. The nearest computational work counts transversals of whole Cayley tables of even order (arXiv:2610.35611), which is the case k = n and a counting problem rather than an existence problem for k \textless{} n.~Theorem 1.6 should be read as confirming Conjecture 7.1 in a finite range, not as a new characterisation.
+
+Coverage limits. Semantic Scholar returned no rows (rate limit); zbMATH and MathSciNet were not reachable from the machine that ran the search; GAP-level computations buried in theses or slides would not be found; and the 2023 thesis of P. Eads, the most likely place for an earlier small-case computation, could not be downloaded. We claim no priority over the mathematics, and no priority over a computation we did not find.
+
+\hypertarget{limits}{%
+\section{Limits}\label{limits}}
+
+Theorem 1.3 is a partial verification: for each of the 17 groups the middle range k$_0$(G) \textless{} k \textless{} n $-$ k$_1$(G) is untouched. For Z$_1$$_3$ ⋊ Z$_3$ the middle range k $\approx$ 19 has about C(39,19)$^{2}$/(2 $\cdot$ 39$^{2}$ $\cdot$ 156) $\approx$ 10$^{16}$ representative pairs, far beyond exhaustive search, so new ideas are needed: a proof for k \textless{} p with p the smallest prime divisor of \textbar G\textbar, an inductive argument along a normal series (every group of odd order is solvable), or an explicit value of n$_0$ in {[}Müyesser--Pokrovskiy 2025{]}. It would also be interesting to push Theorem 1.6 to order 32 and to the second part of Snevily's conjecture for even cyclic groups.
+
+The Lean development covers the elementary lemmas, Lemma 3.2 for the family (E2) in an arbitrary group, and Proposition 1.4 at k = 4 up to one explicitly stated finite lemma. It does not prove that lemma, does not formalise the family (E1), which rests on Hall--Paige, or any of the searches, and its statements say nothing about the correctness of the programs.
+
+\hypertarget{appendix-a.-counts-per-subsquare-size}{%
+\section*{Appendix A. Counts per subsquare size}\label{appendix-a.-counts-per-subsquare-size}}
+
+The columns are: subsquare size k; number of $\Gamma$-orbits of k-subsets (A-representatives); number of right-translation classes (B-representatives); pairs searched after the inversion reduction; largest number of search nodes for one pair (this depends on the search heuristic and on the build of \texttt{snev.c}).
+
+Table 3: Z$_7$ ⋊ Z$_3$ ({[}21,1{]}), \textbar $\Gamma$\textbar{} = 882.
+
+{\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+k & A-orbits & B-classes & checked & max nodes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 1 & 1 & 1 & 1 \\
+2 & 2 & 10 & 17 & 2 \\
+3 & 6 & 68 & 273 & 4 \\
+4 & 13 & 285 & 2 457 & 10 \\
+5 & 32 & 969 & 17 874 & 17 \\
+6 & 79 & 2 598 & 106 891 & 21 \\
+7 & 154 & 5 538 & 455 393 & 32 \\
+8 & 258 & 9 690 & 1 304 911 & 73 \\
+9 & 370 & 14 020 & 2 638 177 & 94 \\
+10 & 436 & 16 796 & 3 765 513 & 167 \\
+11 & 436 & 16 796 & 3 782 533 & 316 \\
+12 & 370 & 14 020 & 2 650 562 & 1 431 \\
+13 & 258 & 9 690 & 1 307 155 & 6 606 \\
+14 & 154 & 5 538 & 453 874 & 10 514 \\
+15 & 79 & 2 598 & 106 401 & 11 395 \\
+16 & 32 & 969 & 17 930 & 4 057 \\
+17 & 13 & 285 & 2 471 & 4 989 \\
+18 & 6 & 68 & 273 & 12 654 \\
+19 & 2 & 10 & 17 & 474 \\
+20 & 1 & 1 & 1 & 20 \\
+21 & 1 & 1 & 1 & 21 \\
+\end{longtable}}
+
+Table 4: He$_3$ ({[}27,3{]}), \textbar $\Gamma$\textbar{} = 11664.
+
+{\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+k & A-orbits & B-classes & checked & max nodes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 1 & 1 & 1 & 1 \\
+2 & 2 & 13 & 25 & 2 \\
+3 & 5 & 117 & 477 & 4 \\
+4 & 9 & 650 & 4 022 & 10 \\
+5 & 20 & 2 990 & 34 550 & 18 \\
+6 & 52 & 10 998 & 320 400 & 25 \\
+7 & 114 & 32 890 & 1 977 526 & 50 \\
+8 & 248 & 82 225 & 10 698 526 & 93 \\
+9 & 492 & 173 667 & 43 021 294 & 385 \\
+10 & 834 & 312 455 & 131 070 110 & 1 390 \\
+11 & 1 251 & 482 885 & 303 246 230 & 1 179 \\
+12 & 1 649 & 643 968 & 533 005 142 & 3 051 \\
+13 & 1 883 & 742 900 & 702 883 222 & 2 860 \\
+14 & 1 883 & 742 900 & 705 996 676 & 13 827 \\
+15 & 1 649 & 643 968 & 535 706 812 & 14 195 \\
+16 & 1 251 & 482 885 & 304 869 818 & 60 633 \\
+17 & 834 & 312 455 & 131 681 828 & 206 998 \\
+18 & 492 & 173 667 & 43 164 940 & 1 440 693 \\
+19 & 248 & 82 225 & 10 417 054 & 1 248 260 \\
+20 & 114 & 32 890 & 1 968 496 & 752 170 \\
+21 & 52 & 10 998 & 305 608 & 6 072 \\
+22 & 20 & 2 990 & 34 496 & 7 209 \\
+23 & 9 & 650 & 4 022 & 6 513 \\
+24 & 5 & 117 & 477 & 7 044 \\
+25 & 2 & 13 & 25 & 6 242 \\
+26 & 1 & 1 & 1 & 26 \\
+27 & 1 & 1 & 1 & 27 \\
+\end{longtable}}
+
+Table 5: Z$_9$ ⋊ Z$_3$ ({[}27,4{]}), \textbar $\Gamma$\textbar{} = 1458.
+
+{\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+k & A-orbits & B-classes & checked & max nodes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 1 & 1 & 1 & 1 \\
+2 & 3 & 13 & 20 & 2 \\
+3 & 10 & 111 & 461 & 4 \\
+4 & 26 & 650 & 8 053 & 10 \\
+5 & 80 & 2 990 & 119 896 & 18 \\
+6 & 254 & 10 974 & 1 366 627 & 30 \\
+7 & 684 & 32 890 & 11 236 616 & 45 \\
+8 & 1 633 & 82 225 & 67 113 439 & 165 \\
+9 & 3 384 & 173 613 & 292 985 613 & 345 \\
+10 & 5 995 & 312 455 & 935 479 961 & 1 292 \\
+11 & 9 195 & 482 885 & 2 218 844 173 & 2 014 \\
+12 & 12 224 & 643 884 & 3 928 890 010 & 1 067 \\
+13 & 14 066 & 742 900 & 5 221 204 382 & 2 099 \\
+14 & 14 066 & 742 900 & 5 222 049 934 & 2 353 \\
+15 & 12 224 & 643 884 & 3 926 587 793 & 4 824 \\
+16 & 9 195 & 482 885 & 2 212 416 937 & 5 977 \\
+17 & 5 995 & 312 455 & 929 790 239 & 3 293 \\
+18 & 3 384 & 173 613 & 290 857 904 & 4 591 \\
+19 & 1 633 & 82 225 & 66 261 241 & 5 540 \\
+20 & 684 & 32 890 & 10 946 666 & 4 514 \\
+21 & 254 & 10 974 & 1 288 427 & 5 824 \\
+22 & 80 & 2 990 & 113 035 & 5 816 \\
+23 & 26 & 650 & 7 170 & 5 292 \\
+24 & 10 & 111 & 386 & 2 573 \\
+25 & 3 & 13 & 20 & 2 096 \\
+26 & 1 & 1 & 1 & 26 \\
+27 & 1 & 1 & 1 & 27 \\
+\end{longtable}}
+
+\hypertarget{acknowledgements-and-use-of-ai}{%
+\section{Acknowledgements and use of AI}\label{acknowledgements-and-use-of-ai}}
+
+A large-language-model AI assistant was used to write the Lean proofs and the Python checking scripts, to run the prior-art searches, the numerical checks and the verification battery, and to draft this paper. The research idea, the choice of problem and the direction of the work were the author's, and the assistant worked under the author's direction throughout. The author reviewed the paper, checked each numbered statement against its informal counterpart by hand, and takes responsibility for all content. Every formalised statement is checked by the Lean kernel; where a numbered result has no Lean formalisation, the paper says so in its verification section.
+
+\hypertarget{references}{%
+\clearpage
+\section*{References}
+\small\label{references}}
+
+\begin{itemize}
+\tightlist
+\item
+  S. Akbari, A. Alipour, Transversals and multicolored matchings, \emph{J. Combin. Des.} 12 (2004) 325--332.
+\item
+  N. Alon, Additive Latin transversals, \emph{Israel J. Math.} 117 (2000) 125--130.
+\item
+  B. Arsovski, A proof of Snevily's conjecture, \emph{Israel J. Math.} 182 (2011) 505--508.
+\item
+  H. U. Besche, B. Eick, E. A. O'Brien, A millennium project: constructing small groups, \emph{Internat. J. Algebra Comput.} 12 (2002) 623--644.
+\item
+  S. Dasgupta, G. Károlyi, O. Serra, B. Szegedy, Transversals of additive Latin squares, \emph{Israel J. Math.} 126 (2001) 17--28.
+\item
+  T. Feng, Z.-W. Sun, Q. Xiang, Exterior algebras and two conjectures on finite abelian groups, \emph{Israel J. Math.} 182 (2011) 425--437.
+\item
+  The GAP Group, \emph{GAP -- Groups, Algorithms, and Programming}, Version 4.12.1 (2022), https://www.gap-system.org.
+\item
+  M. Hall, L. J. Paige, Complete mappings of finite groups, \emph{Pacific J. Math.} 5 (1955) 541--549.
+\item
+  G. Harcos, G. Károlyi, G. Kós, Remarks to Arsovski's proof of Snevily's conjecture, \emph{Ann. Univ. Sci. Budapest. Eötvös Sect. Math.} 54 (2011) 57--61.
+\item
+  M. Loukaki, A simultaneous variant of the Hall--Paige theorem and applications, arXiv:2610.21600 (2026).
+\item
+  R. Montgomery, Transversals in Latin squares, in \emph{Surveys in Combinatorics 2024}, London Math. Soc. Lecture Note Ser. 493, Cambridge Univ. Press (2024) 131--158.
+\item
+  R. Montgomery, A. Pokrovskiy, B. Sudakov, Decompositions into spanning rainbow structures, \emph{Proc. Lond. Math. Soc.} (3) 119 (2019) 899--959.
+\item
+  A. Müyesser, A. Pokrovskiy, A random Hall--Paige conjecture, \emph{Invent. Math.} 240 (2025) 779--867.
+\item
+  H. S. Snevily, The Cayley addition table of Z\_n, \emph{Amer. Math. Monthly} 106 (1999) 584--585.
+\item
+  I. M. Wanless, Transversals in Latin squares: a survey, in \emph{Surveys in Combinatorics 2011}, London Math. Soc. Lecture Note Ser. 392, Cambridge Univ. Press (2011) 403--437.
+\end{itemize}
+
+\end{document}
