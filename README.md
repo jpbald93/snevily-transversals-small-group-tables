@@ -21,6 +21,7 @@ and k ≥ n − 1 for every group of odd order.
 | `supplement/` | the search programs (C and Python), the group files, the logs and the k = 4 material |
 | `Snevily/`, `Snevily.lean`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | the Lean 4 development |
 | `gate.sh`, `tests/tamper.sh`, `Check.lean` | the verification harness |
+| `Paper-Snevily-deposit.zip` | the self-verifying deposit: this tree, the paper, the verification records, the three reviews and the recomputation programs; unpack it and run `sha256sum -c SHA256SUMS` |
 
 ## Building and checking the Lean development
 
