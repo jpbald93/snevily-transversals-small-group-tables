@@ -1,0 +1,32 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["47314d8de5351f67.olean"],
+  "i": "8c35f803dbcabe3f.ilean",
+  "c": "e2022d231d80f8c6.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/jackagent/snevily_final/.lake/packages/Cli/.lake/build/lib/lean:/home/jackagent/snevily_final/.lake/packages/batteries/.lake/build/lib/lean:/home/jackagent/snevily_final/.lake/packages/Qq/.lake/build/lib/lean:/home/jackagent/snevily_final/.lake/packages/aesop/.lake/build/lib/lean:/home/jackagent/snevily_final/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/jackagent/snevily_final/.lake/packages/importGraph/.lake/build/lib/lean:/home/jackagent/snevily_final/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/jackagent/snevily_final/.lake/packages/plausible/.lake/build/lib/lean:/home/jackagent/snevily_final/.lake/packages/mathlib/.lake/build/lib/lean:/home/jackagent/snevily_final/.lake/build/lib/lean /home/jackagent/.elan/toolchains/leanprover--lean4---v4.25.0/bin/lean /home/jackagent/snevily_final/Snevily.lean -o /home/jackagent/snevily_final/.lake/build/lib/lean/Snevily.olean -i /home/jackagent/snevily_final/.lake/build/lib/lean/Snevily.ilean -c /home/jackagent/snevily_final/.lake/build/ir/Snevily.c --setup /home/jackagent/snevily_final/.lake/build/ir/Snevily.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["Snevily:deps",
+   [["deps",
+     [["snevily_subsquare/Snevily:extraDep",
+       [["@snevily_subsquare:extraDep", "00000000000006bb"]]],
+      ["imports",
+       [["Snevily.SnevilySubsquare transitive imports (legacy)",
+         "4c7d0c558e9ac109"],
+        ["Snevily.SnevilySubsquare:importAllArts", "923c962522a50c11"],
+        ["Snevily.Bridge transitive imports (legacy)", "204a51260d4c861b"],
+        ["Snevily.Bridge:importAllArts", "2df9341bd9967909"]]]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.25.0, commit cdd38ac5115bdeec5f609e9126cce00f51ae88b3",
+   "953f97c6b3441c64"],
+  ["/home/jackagent/snevily_final/Snevily.lean", "43262dcba5cdffab"],
+  ["options", "00000000000006bb"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "5a8aa47a18c30599"}
