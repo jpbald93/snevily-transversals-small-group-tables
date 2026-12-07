@@ -21,6 +21,7 @@ quadrangle no_intercalate latin3 hasTransversal_card_three hasTransversal_card_t
 hasTransversal_univ hasTransversal_erase hasTransversal_of_small
 prod_univ_eq_one_of_sq not_hasTransversal_E2 hasTransversal_iff_bij
 hasTransversal_map_iff not_hasTransversal_E2_general
+k4_of_residue hasTransversal_card_four_of_residue quadrat_mul
 "
 
 [ -e .lake/packages/mathlib ] || fail "Mathlib packages missing (.lake/packages/mathlib)"
