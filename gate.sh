@@ -14,12 +14,13 @@ log()  { printf '%s\n' "$*" >> "$LOG"; }
 fail() { log "FAIL: $*"; echo "FAIL: $*"; exit 1; }
 log "gate.sh $(date -u '+%Y-%m-%d %H:%M:%S UTC') in $(pwd)"
 
-# REQUIRED = the paper's ten headline statements plus the four further public results.
+# REQUIRED = the paper's ten headline statements plus the further public results.
 REQUIRED="
 hasTransversal_isotope_iff hasTransversal_translate_iff hasTransversal_inv_iff
 quadrangle no_intercalate latin3 hasTransversal_card_three hasTransversal_card_two
 hasTransversal_univ hasTransversal_erase hasTransversal_of_small
 prod_univ_eq_one_of_sq not_hasTransversal_E2 hasTransversal_iff_bij
+hasTransversal_map_iff not_hasTransversal_E2_general
 "
 
 [ -e .lake/packages/mathlib ] || fail "Mathlib packages missing (.lake/packages/mathlib)"
