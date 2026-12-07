@@ -30,11 +30,11 @@ check() { # name, file, expr
   mutate "$f" "$expr" || return
   out=$(lake env lean "$f" 2>&1); rc=$?
   if [ "$rc" -eq 0 ]; then
-    log "SURVIVED: $name"; log "$(printf '%s\n' "$out" | tail -15)"
-    echo "SURVIVED: $name"; FAILED=1
+    log "NOT OK $name survived"; log "$(printf '%s\n' "$out" | tail -15)"
+    echo "NOT OK $name survived"; FAILED=1
   else
-    log "REJECTED: $name (exit $rc)"; log "$(printf '%s\n' "$out" | tail -6)"
-    echo "REJECTED: $name"
+    log "ok $name rejected (exit $rc)"; log "$(printf '%s\n' "$out" | tail -6)"
+    echo "ok $name rejected"
   fi
   cp "$f.bak" "$f"; rm -f "$f.bak"
 }
